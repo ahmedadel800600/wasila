@@ -1,6 +1,20 @@
-<title>Wasila tools</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="Wasila is a bilingual English and Arabic toolbox of 18 free online tools that run in the browser: scientific calculator, Hijri date converter, zakat calculator, end of service calculator, number to words, Arabic diacritics remover, unit converter, BMI, word counter, case converter, JSON formatter, QR code generator, password generator, image compressor and images to PDF. Filter by category or search. Looks like a clean workbench with a ruler edge. Also known as a free utilities site or online toolbox."><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wasila | Free Online Tools in English and Arabic</title>
+<meta name="description" content="18 free online tools: calculators, Hijri date converter, zakat, QR codes, image compressor, PDF maker and more. Runs in your browser. No sign-up.">
+<link rel="canonical" href="https://ahmedadel800600.github.io/wasila/">
+<link rel="alternate" hreflang="en" href="https://ahmedadel800600.github.io/wasila/">
+<link rel="alternate" hreflang="ar" href="https://ahmedadel800600.github.io/wasila/ar/">
+<link rel="alternate" hreflang="x-default" href="https://ahmedadel800600.github.io/wasila/">
+<meta property="og:title" content="Wasila | Free Online Tools in English and Arabic">
+<meta property="og:description" content="18 free online tools: calculators, Hijri date converter, zakat, QR codes, image compressor, PDF maker and more. Runs in your browser. No sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ahmedadel800600.github.io/wasila/">
+<meta name="theme-color" content="#0B5FFF">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
 /* Layout: workbench. Brand bar, short thesis, a drawer-label grid of tools, one open panel with a ruler edge. */
 :root{
@@ -117,8 +131,26 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--mute
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
+<style>
+html{-webkit-text-size-adjust:100%}
+body{margin:0}
+.seo{max-width:70ch;display:grid;gap:10px;padding-bottom:30px}
+.seo h2{margin:14px 0 0;font:700 1.25rem/1.3 var(--display)}
+.seo h3{margin:10px 0 0;font:600 1rem/1.4 var(--body)}
+.seo p,.seo li{margin:0;color:var(--muted)}
+.seo ol{margin:0;padding-inline-start:1.3rem;display:grid;gap:6px}
+.sech{margin:6px 0 0;font:700 1.25rem/1.3 var(--display)}
+.single .panel h2{display:none}
+.hero.tool{padding-block:30px 18px}
+a.ghost{text-decoration:none;display:inline-block}
+.flinks{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:8px}
+.flinks a{color:var(--muted)}
+.flinks a:hover{color:var(--accent)}
+</style>
+</head>
+<body>
 <header class="top"><div class="wrap bar">
-  <a class="brand" href="#calc"><span class="mark" aria-hidden="true"></span><span data-i18n="brand"></span></a>
+  <a class="brand" href="./"><span class="mark" aria-hidden="true"></span><span data-i18n="brand"></span></a>
   <button id="langBtn" class="ghost" type="button"></button>
 </div></header>
 
@@ -127,8 +159,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--mute
     <h1 data-i18n="heroTitle"></h1>
     <p data-i18n="heroSub"></p>
   </section>
-
-  <div class="filters" id="filters">
+<div class="filters" id="filters">
     <button class="chip" type="button" data-f="all" aria-pressed="true" data-i18n="fAll"></button>
     <button class="chip" type="button" data-f="ar" aria-pressed="false" data-i18n="fAr"></button>
     <button class="chip" type="button" data-f="calc" aria-pressed="false" data-i18n="fCalc"></button>
@@ -138,27 +169,26 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--mute
   </div>
 
   <nav class="tools" id="nav" aria-label="Tools">
-    <a href="#calc" data-tool="calc" data-cat="calc"><b data-i18n="nCalc"></b><span data-i18n="dCalc"></span></a>
-    <a href="#words" data-tool="words" data-cat="text"><b data-i18n="nWords"></b><span data-i18n="dWords"></span></a>
-    <a href="#hijri" data-tool="hijri" data-cat="ar"><b data-i18n="nHijri"></b><span data-i18n="dHijri"></span></a>
-    <a href="#zakat" data-tool="zakat" data-cat="ar"><b data-i18n="nZakat"></b><span data-i18n="dZakat"></span></a>
-    <a href="#eosb" data-tool="eosb" data-cat="ar"><b data-i18n="nEosb"></b><span data-i18n="dEosb"></span></a>
-    <a href="#numwords" data-tool="numwords" data-cat="ar"><b data-i18n="nNum"></b><span data-i18n="dNum"></span></a>
-    <a href="#tashkeel" data-tool="tashkeel" data-cat="ar"><b data-i18n="nTash"></b><span data-i18n="dTash"></span></a>
-    <a href="#percent" data-tool="percent" data-cat="calc"><b data-i18n="nPercent"></b><span data-i18n="dPercent"></span></a>
-    <a href="#age" data-tool="age" data-cat="calc"><b data-i18n="nAge"></b><span data-i18n="dAge"></span></a>
-    <a href="#loan" data-tool="loan" data-cat="calc"><b data-i18n="nLoan"></b><span data-i18n="dLoan"></span></a>
-    <a href="#units" data-tool="units" data-cat="calc"><b data-i18n="nUnits"></b><span data-i18n="dUnits"></span></a>
-    <a href="#bmi" data-tool="bmi" data-cat="calc"><b data-i18n="nBmi"></b><span data-i18n="dBmi"></span></a>
-    <a href="#case" data-tool="case" data-cat="text"><b data-i18n="nCase"></b><span data-i18n="dCase"></span></a>
-    <a href="#json" data-tool="json" data-cat="text"><b data-i18n="nJson"></b><span data-i18n="dJson"></span></a>
-    <a href="#password" data-tool="password" data-cat="files"><b data-i18n="nPass"></b><span data-i18n="dPass"></span></a>
-    <a href="#qr" data-tool="qr" data-cat="files"><b data-i18n="nQr"></b><span data-i18n="dQr"></span></a>
-    <a href="#compress" data-tool="compress" data-cat="files"><b data-i18n="nComp"></b><span data-i18n="dComp"></span></a>
-    <a href="#pdf" data-tool="pdf" data-cat="files"><b data-i18n="nPdf"></b><span data-i18n="dPdf"></span></a>
+    <a href="./calculator/" data-tool="calc" data-cat="calc"><b data-i18n="nCalc"></b><span data-i18n="dCalc"></span></a>
+    <a href="./word-counter/" data-tool="words" data-cat="text"><b data-i18n="nWords"></b><span data-i18n="dWords"></span></a>
+    <a href="./hijri-date-converter/" data-tool="hijri" data-cat="ar"><b data-i18n="nHijri"></b><span data-i18n="dHijri"></span></a>
+    <a href="./zakat-calculator/" data-tool="zakat" data-cat="ar"><b data-i18n="nZakat"></b><span data-i18n="dZakat"></span></a>
+    <a href="./end-of-service-calculator/" data-tool="eosb" data-cat="ar"><b data-i18n="nEosb"></b><span data-i18n="dEosb"></span></a>
+    <a href="./number-to-words/" data-tool="numwords" data-cat="ar"><b data-i18n="nNum"></b><span data-i18n="dNum"></span></a>
+    <a href="./arabic-diacritics-remover/" data-tool="tashkeel" data-cat="ar"><b data-i18n="nTash"></b><span data-i18n="dTash"></span></a>
+    <a href="./percentage-calculator/" data-tool="percent" data-cat="calc"><b data-i18n="nPercent"></b><span data-i18n="dPercent"></span></a>
+    <a href="./age-calculator/" data-tool="age" data-cat="calc"><b data-i18n="nAge"></b><span data-i18n="dAge"></span></a>
+    <a href="./loan-calculator/" data-tool="loan" data-cat="calc"><b data-i18n="nLoan"></b><span data-i18n="dLoan"></span></a>
+    <a href="./unit-converter/" data-tool="units" data-cat="calc"><b data-i18n="nUnits"></b><span data-i18n="dUnits"></span></a>
+    <a href="./bmi-calculator/" data-tool="bmi" data-cat="calc"><b data-i18n="nBmi"></b><span data-i18n="dBmi"></span></a>
+    <a href="./case-converter/" data-tool="case" data-cat="text"><b data-i18n="nCase"></b><span data-i18n="dCase"></span></a>
+    <a href="./json-formatter/" data-tool="json" data-cat="text"><b data-i18n="nJson"></b><span data-i18n="dJson"></span></a>
+    <a href="./password-generator/" data-tool="password" data-cat="files"><b data-i18n="nPass"></b><span data-i18n="dPass"></span></a>
+    <a href="./qr-code-generator/" data-tool="qr" data-cat="files"><b data-i18n="nQr"></b><span data-i18n="dQr"></span></a>
+    <a href="./image-compressor/" data-tool="compress" data-cat="files"><b data-i18n="nComp"></b><span data-i18n="dComp"></span></a>
+    <a href="./images-to-pdf/" data-tool="pdf" data-cat="files"><b data-i18n="nPdf"></b><span data-i18n="dPdf"></span></a>
   </nav>
-
-  <!-- WORD COUNTER -->
+<!-- WORD COUNTER -->
   <section class="panel" id="tool-words" hidden><div class="ruler"></div><div class="pbody">
     <h2 data-i18n="nWords"></h2>
     <label class="field"><span data-i18n="wIn"></span><textarea id="w-in" data-ph="wPh"></textarea></label>
@@ -424,10 +454,12 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--mute
     <div class="btns"><button class="btn" id="q-dl" type="button" data-i18n="qDl"></button></div>
     <div class="status" id="q-msg" role="status"></div>
   </div></section>
+
 </main>
 
-<footer><div class="wrap" data-i18n="foot"></div></footer>
+<footer><div class="wrap"><div class="flinks"><a href="./privacy/">Privacy policy</a><a href="./about/">About</a></div><div>Free, no sign-up. Everything runs on your device.</div></div></footer>
 
+<script>window.__LANG__="en";window.__TOOL__="";window.__ALT__="./ar/";</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
@@ -486,6 +518,8 @@ const $=id=>document.getElementById(id);
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let lang=LS.get('wasila-lang');
 if(lang!=='ar'&&lang!=='en')lang=(navigator.language||'en').toLowerCase().indexOf('ar')===0?'ar':'en';
+if(window.__LANG__==='ar'||window.__LANG__==='en')lang=window.__LANG__;
+const FIXED=typeof window.__TOOL__==='string';
 const t=k=>(T[lang]&&T[lang][k])||T.en[k]||k;
 const loc=()=>lang==='ar'?'ar-EG-u-nu-latn':'en-US';
 const nf=(n,d)=>new Intl.NumberFormat(loc(),{maximumFractionDigits:d==null?2:d}).format(n);
@@ -1038,19 +1072,24 @@ function applyLang(){
   kUpdate(false);calcHG();calcHH();calcZakat();calcEosb();calcNum();calcTash();calcUnits();calcBmi();runCase();jsonRun();
   applyFilter();
 }
-$('langBtn').addEventListener('click',()=>{lang=lang==='ar'?'en':'ar';LS.set('wasila-lang',lang);applyLang()});
+$('langBtn').addEventListener('click',()=>{
+  const next=lang==='ar'?'en':'ar';
+  if(window.__ALT__){LS.set('wasila-lang',next);location.href=window.__ALT__;return}
+  lang=next;LS.set('wasila-lang',lang);applyLang();
+});
 
 const IDS=['calc','words','hijri','zakat','eosb','numwords','tashkeel','percent','age','loan','units','bmi','case','json','password','qr','compress','pdf'];
 function route(scroll){
-  const h=location.hash.slice(1),id=IDS.indexOf(h)>-1?h:'calc';
+  const h=location.hash.slice(1),id=FIXED?window.__TOOL__:(IDS.indexOf(h)>-1?h:'calc');
   IDS.forEach(i=>{
     $('tool-'+i).hidden=i!==id;
     const a=document.querySelector('[data-tool="'+i+'"]');
+    if(!a)return;
     if(i===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   });
-  if(scroll){const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;$('tool-'+id).scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
+  if(scroll&&!FIXED){const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;$('tool-'+id).scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
 }
-window.addEventListener('hashchange',()=>route(true));
+if(!FIXED)window.addEventListener('hashchange',()=>route(true));
 
 (function initDefaults(){
   const d=new Date(),iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -1063,3 +1102,6 @@ window.addEventListener('hashchange',()=>route(true));
 applyLang();genPass();calcQr();route(false);
 })();
 </script>
+
+</body>
+</html>

@@ -1,0 +1,1107 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Loan Calculator | Monthly Payment and Interest | Wasila</title>
+<meta name="description" content="Free loan calculator. Enter the amount, interest rate and term to see your monthly payment, total paid and total interest.">
+<link rel="canonical" href="https://ahmedadel800600.github.io/wasila/loan-calculator/">
+<link rel="alternate" hreflang="en" href="https://ahmedadel800600.github.io/wasila/loan-calculator/">
+<link rel="alternate" hreflang="ar" href="https://ahmedadel800600.github.io/wasila/ar/loan-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://ahmedadel800600.github.io/wasila/loan-calculator/">
+<meta property="og:title" content="Loan Calculator | Monthly Payment and Interest | Wasila">
+<meta property="og:description" content="Free loan calculator. Enter the amount, interest rate and term to see your monthly payment, total paid and total interest.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ahmedadel800600.github.io/wasila/loan-calculator/">
+<meta name="theme-color" content="#0B5FFF">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What kind of loan does it assume?", "acceptedAnswer": {"@type": "Answer", "text": "A fixed-rate loan with equal monthly payments."}}, {"@type": "Question", "name": "Will my bank's figure match exactly?", "acceptedAnswer": {"@type": "Answer", "text": "It may differ, because banks add fees and insurance or use a different method to apply interest."}}, {"@type": "Question", "name": "Does it work for any currency?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It only works with numbers, so use any currency you like."}}]}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: workbench. Brand bar, short thesis, a drawer-label grid of tools, one open panel with a ruler edge. */
+:root{
+  --bg:#EEF2F4; --surface:#FFFFFF; --field:#F6F8F9; --ink:#0F2430; --muted:#566872; --line:#D3DCE1; --tick:#9FB0B9;
+  --accent:#0B5FFF; --accent-ink:#FFFFFF; --accent-soft:#E4ECFF; --good:#127A57; --warn:#B25E00; --bad:#B3261E;
+  --display:"Space Grotesk","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --body:"Inter","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --mono:"IBM Plex Mono","IBM Plex Sans Arabic",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0B1419; --surface:#121E25; --field:#0E181E; --ink:#E7EFF3; --muted:#8FA3AE; --line:#24343D; --tick:#46606D;
+  --accent:#6C97FF; --accent-ink:#07101F; --accent-soft:#15233F; --good:#4CC59A; --warn:#E5A04A; --bad:#FF8B84; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0B1419; --surface:#121E25; --field:#0E181E; --ink:#E7EFF3; --muted:#8FA3AE; --line:#24343D; --tick:#46606D;
+  --accent:#6C97FF; --accent-ink:#07101F; --accent-soft:#15233F; --good:#4CC59A; --warn:#E5A04A; --bad:#FF8B84; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+html[lang="ar"] body{font-family:"IBM Plex Sans Arabic","Inter",system-ui,sans-serif}
+.wrap{max-width:980px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.top{border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 1.25rem var(--display)}
+.mark{width:22px;height:22px;border:2px solid var(--accent);border-radius:5px;background:linear-gradient(var(--accent),var(--accent)) 50% 100%/2px 8px no-repeat}
+.ghost{background:transparent;border:1px solid var(--line);border-radius:8px;padding:7px 14px;cursor:pointer;font-weight:500}
+.ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+.hero{padding-block:40px 24px;display:grid;gap:10px}
+h1{margin:0;font:700 clamp(1.9rem,5.2vw,3.1rem)/1.1 var(--display);letter-spacing:-.025em;text-wrap:balance;max-width:20ch}
+html[lang="ar"] h1{letter-spacing:0;line-height:1.35}
+.hero p{margin:0;color:var(--muted);max-width:60ch}
+
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px;padding-block:8px 20px}
+.tools a{display:block;min-width:0;padding:11px 13px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);text-decoration:none}
+.tools a b{display:block;font-weight:600;font-size:.95rem}
+.tools a span{display:block;color:var(--muted);font-size:.78rem;line-height:1.35;margin-top:2px}
+.tools a:hover{border-color:var(--accent)}
+.tools a[aria-current]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tools a[aria-current] span{color:inherit;opacity:.85}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:40px}
+.ruler{height:12px;border-bottom:1px solid var(--line);
+  background:linear-gradient(90deg,var(--tick) 1px,transparent 1px) 0 100%/50px 12px repeat-x,
+             linear-gradient(90deg,var(--tick) 1px,transparent 1px) 0 100%/10px 6px repeat-x}
+.pbody{padding:clamp(16px,3vw,26px);display:grid;gap:18px}
+h2{margin:0;font:700 1.5rem/1.2 var(--display)}
+html[lang="ar"] h2{line-height:1.4}
+.lede{margin:0;color:var(--muted)}
+.field{display:grid;gap:6px;min-width:0}
+.field>span,.lbl{font-size:.85rem;font-weight:500;color:var(--muted)}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;min-width:0;background:var(--field);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+textarea{min-height:160px;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent);border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sm{padding:6px 12px;font-size:.85rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}
+.stat{border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-width:0}
+.stat b{display:block;font:500 1.45rem var(--mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stat span{color:var(--muted);font-size:.8rem}
+.sub{display:grid;gap:8px;padding-top:14px;border-top:1px dashed var(--line)}
+.sub:first-of-type{border-top:0;padding-top:0}
+.inl{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.inl input{width:110px}
+.result{background:var(--accent-soft);border-radius:8px;padding:10px 14px;font:500 1.05rem var(--mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.result.err{color:var(--bad)}
+.pw{display:flex;gap:8px;flex-wrap:wrap}
+.pw input{flex:1 1 240px;font:500 1.1rem var(--mono);direction:ltr;text-align:left}
+.meter{height:8px;border-radius:4px;background:var(--field);border:1px solid var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--good);transition:width .2s}
+.checks{display:flex;flex-wrap:wrap;gap:8px 18px}
+.checks label{display:flex;align-items:center;gap:8px;cursor:pointer}
+.drop{position:relative;display:grid;gap:4px;justify-items:center;text-align:center;padding:26px 16px;border:2px dashed var(--tick);border-radius:10px;background:var(--field);cursor:pointer}
+.drop:hover,.drop:focus-within{border-color:var(--accent)}
+.drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.drop b{font-weight:600}.drop span{color:var(--muted);font-size:.85rem}
+.list{display:grid;gap:8px}
+.item{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px}
+.item img{width:56px;height:56px;object-fit:cover;border-radius:6px;background:var(--field)}
+.item .nm{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .meta{font:400 .82rem var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.item .meta .gain{color:var(--good)}
+.mv{display:flex;gap:4px}
+.mv button{width:32px;height:32px;border:1px solid var(--line);border-radius:6px;background:var(--surface);cursor:pointer}
+.mv button:hover{border-color:var(--accent)}
+.empty{color:var(--muted);text-align:center;padding:8px}
+.status{min-height:1.4em;color:var(--muted);font-size:.9rem}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:4px 10px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:.88rem;font-weight:500}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+input.find{flex:1 1 170px;max-width:260px;width:auto;border-radius:999px;padding:7px 14px;margin-inline-start:auto}
+.result{white-space:pre-line}
+.status.err{color:var(--bad)}.status.ok{color:var(--good)}
+.calc{display:grid;gap:10px;max-width:440px}
+.calc input[type=text]{font:500 1.2rem var(--mono);direction:ltr;text-align:left}
+.keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.keys button{padding:12px 0;border:1px solid var(--line);background:var(--field);border-radius:8px;cursor:pointer;font:500 1rem var(--mono)}
+.keys button:hover{border-color:var(--accent)}
+.keys .op{background:var(--accent-soft)}
+.keys .fn{font-size:.85rem;color:var(--muted)}
+.keys .eq{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+textarea.mono{font:400 .95rem var(--mono)}
+#q-box{display:inline-block;background:#fff;padding:12px;border-radius:10px;max-width:100%;line-height:0;overflow:auto}
+#q-box:empty{display:none}
+#q-box canvas,#q-box img{max-width:100%;height:auto}
+footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--muted);font-size:.9rem}
+@media (max-width:520px){.item{grid-template-columns:48px minmax(0,1fr)}.item img{width:48px;height:48px}.item .acts{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<style>
+html{-webkit-text-size-adjust:100%}
+body{margin:0}
+.seo{max-width:70ch;display:grid;gap:10px;padding-bottom:30px}
+.seo h2{margin:14px 0 0;font:700 1.25rem/1.3 var(--display)}
+.seo h3{margin:10px 0 0;font:600 1rem/1.4 var(--body)}
+.seo p,.seo li{margin:0;color:var(--muted)}
+.seo ol{margin:0;padding-inline-start:1.3rem;display:grid;gap:6px}
+.sech{margin:6px 0 0;font:700 1.25rem/1.3 var(--display)}
+.single .panel h2{display:none}
+.hero.tool{padding-block:30px 18px}
+a.ghost{text-decoration:none;display:inline-block}
+.flinks{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:8px}
+.flinks a{color:var(--muted)}
+.flinks a:hover{color:var(--accent)}
+</style>
+</head>
+<body class="single">
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="../"><span class="mark" aria-hidden="true"></span><span data-i18n="brand"></span></a>
+  <button id="langBtn" class="ghost" type="button"></button>
+</div></header>
+
+<main class="wrap">
+  <section class="hero tool"><h1>Loan calculator</h1><p>Estimate the monthly payment and total interest on a fixed-rate loan, in any currency.</p></section>
+<!-- WORD COUNTER -->
+  <section class="panel" id="tool-words" hidden><div class="ruler"></div><div class="pbody">
+    <h2 data-i18n="nWords"></h2>
+    <label class="field"><span data-i18n="wIn"></span><textarea id="w-in" data-ph="wPh"></textarea></label>
+    <div class="stats">
+      <div class="stat"><b id="w-words">0</b><span data-i18n="sWords"></span></div>
+      <div class="stat"><b id="w-chars">0</b><span data-i18n="sChars"></span></div>
+      <div class="stat"><b id="w-nosp">0</b><span data-i18n="sNoSp"></span></div>
+      <div class="stat"><b id="w-sent">0</b><span data-i18n="sSent"></span></div>
+      <div class="stat"><b id="w-para">0</b><span data-i18n="sPara"></span></div>
+      <div class="stat"><b id="w-read">0</b><span data-i18n="sRead"></span></div>
+    </div>
+    <div class="btns"><button class="ghost" id="w-clear" type="button" data-i18n="clear"></button></div>
+  </div></section>
+
+  <!-- PERCENTAGE -->
+  <section class="panel" id="tool-percent" hidden><div class="ruler"></div><div class="pbody">
+    <h2 data-i18n="nPercent"></h2>
+    <div class="sub">
+      <div class="inl"><span data-i18n="pA1"></span><input id="pa-x" type="number" inputmode="decimal" step="any" value="15" aria-label="%"><span data-i18n="pA2"></span><input id="pa-y" type="number" inputmode="decimal" step="any" value="200"></div>
+      <div class="result" id="pa-r"></div>
+    </div>
+    <div class="sub">
+      <div class="inl"><input id="pb-x" type="number" inputmode="decimal" step="any" value="30"><span data-i18n="pB2"></span><input id="pb-y" type="number" inputmode="decimal" step="any" value="120"></div>
+      <div class="result" id="pb-r"></div>
+    </div>
+    <div class="sub">
+      <div class="inl"><span data-i18n="pC1"></span><input id="pc-x" type="number" inputmode="decimal" step="any" value="80"><span data-i18n="pC2"></span><input id="pc-y" type="number" inputmode="decimal" step="any" value="100"></div>
+      <div class="result" id="pc-r"></div>
+    </div>
+  </div></section>
+
+  <!-- AGE -->
+  <section class="panel" id="tool-age" hidden><div class="ruler"></div><div class="pbody">
+    <h2 data-i18n="nAge"></h2>
+    <label class="field" style="max-width:260px"><span data-i18n="aBirth"></span><input id="a-in" type="date" value="1995-06-15"></label>
+    <div class="stats" id="a-out">
+      <div class="stat"><b id="a-y">0</b><span data-i18n="aY"></span></div>
+      <div class="stat"><b id="a-m">0</b><span data-i18n="aM"></span></div>
+      <div class="stat"><b id="a-d">0</b><span data-i18n="aD"></span></div>
+      <div class="stat"><b id="a-tot">0</b><span data-i18n="aTotal"></span></div>
+      <div class="stat"><b id="a-next">0</b><span data-i18n="aNext"></span></div>
+    </div>
+    <div class="status" id="a-msg" role="status"></div>
+  </div></section>
+
+  <!-- LOAN -->
+  <section class="panel" id="tool-loan" hidden><div class="ruler"></div><div class="pbody">
+    <h2 data-i18n="nLoan"></h2>
+    <div class="row">
+      <label class="field"><span data-i18n="lAmt"></span><input id="l-amt" type="number" inputmode="decimal" min="0" step="any" value="100000"></label>
+      <label class="field"><span data-i18n="lRate"></span><input id="l-rate" type="number" inputmode="decimal" min="0" step="any" value="12"></label>
+      <label class="field"><span data-i18n="lYears"></span><input id="l-years" type="number" inputmode="decimal" min="0" step="any" value="5"></label>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="l-m">0</b><span data-i18n="lMonthly"></span></div>
+      <div class="stat"><b id="l-t">0</b><span data-i18n="lTotal"></span></div>
+      <div class="stat"><b id="l-i">0</b><span data-i18n="lInt"></span></div>
+    </div>
+    <p class="lede" data-i18n="lNote"></p>
+  </div></section>
+
+  <!-- PASSWORD -->
+  <section class="panel" id="tool-password" hidden><div class="ruler"></div><div class="pbody">
+    <h2 data-i18n="nPass"></h2>
+    <div class="pw">
+      <input id="g-out" type="text" readonly aria-label="Password" dir="ltr">
+      <button class="btn" id="g-new" type="button" data-i18n="gNew"></button>
+      <button class="ghost" id="g-copy" type="button" data-i18n="gCopy"></button>
+    </div>
+    <div class="field"><span class="lbl"><span data-i18n="gStrength"></span>: <b id="g-str"></b></span><div class="meter"><i id="g-bar"></i></div></div>
+    <label class="field"><span><span data-i18n="gLen"></span>: <b id="g-lenv">16</b></span><input id="g-len" type="range" min="8" max="64" value="16"></label>
+    <div class="checks">
+      <label><input id="g-up" type="checkbox" checked><span data-i18n="gUp"></span></label>
+      <label><input id="g-low" type="checkbox" checked><span data-i18n="gLow"></span></label>
+      <label><input id="g-num" type="checkbox" checked><span data-i18n="gNum"></span></label>
+      <label><input id="g-sym" type="checkbox" checked><span data-i18n="gSym"></span></label>
+    </div>
+    <div class="status" id="g-msg" role="status"></div>
+  </div></section>
+
+  <!-- IMAGE COMPRESSOR -->
+  <section class="panel" id="tool-compress" hidden><div class="ruler"></div><div class="pbody">
+    <h2 data-i18n="nComp"></h2>
+    <label class="drop"><b data-i18n="cDrop"></b><span data-i18n="cDropSub"></span><input id="c-file" type="file" accept="image/*" multiple></label>
+    <div class="row">
+      <label class="field"><span><span data-i18n="cQ"></span>: <b id="c-qv">75%</b></span><input id="c-q" type="range" min="0.3" max="0.95" step="0.05" value="0.75"></label>
+      <label class="field"><span data-i18n="cW"></span><select id="c-w"><option value="0" data-i18n="cWorig"></option><option value="1920">1920 px</option><option value="1280">1280 px</option><option value="800">800 px</option></select></label>
+      <label class="field"><span data-i18n="cF"></span><select id="c-f"><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select></label>
+    </div>
+    <div class="list" id="c-list"></div>
+    <div class="status" id="c-total" role="status"></div>
+  </div></section>
+
+  <!-- IMAGES TO PDF -->
+  <section class="panel" id="tool-pdf" hidden><div class="ruler"></div><div class="pbody">
+    <h2 data-i18n="nPdf"></h2>
+    <label class="drop"><b data-i18n="pdDrop"></b><span data-i18n="cDropSub"></span><input id="p-file" type="file" accept="image/*" multiple></label>
+    <div class="row">
+      <label class="field"><span data-i18n="pdSize"></span><select id="p-size"><option value="a4">A4</option><option value="letter">Letter</option><option value="fit" data-i18n="pdFit"></option></select></label>
+      <label class="field"><span data-i18n="pdMargin"></span><select id="p-margin"><option value="0" data-i18n="pdM0"></option><option value="18" selected data-i18n="pdM1"></option><option value="36" data-i18n="pdM2"></option></select></label>
+    </div>
+    <div class="list" id="p-list"></div>
+    <div class="btns"><button class="btn" id="p-make" type="button" data-i18n="pdMake" disabled></button></div>
+    <div class="status" id="p-msg" role="status"></div>
+  </div></section>
+  <!-- CALCULATOR -->
+  <section class="panel" id="tool-calc" hidden><div class="ruler"></div><div class="pbody">
+    <h2 data-i18n="nCalc"></h2>
+    <div class="calc">
+      <input id="k-in" type="text" dir="ltr" autocomplete="off" spellcheck="false" aria-label="Expression" value="(12.5 + 7.5) × 3 + sin(30)">
+      <div class="result" id="k-out" dir="ltr"></div>
+      <label class="checks"><input id="k-deg" type="checkbox" checked><span data-i18n="kDeg"></span></label>
+      <div class="keys" id="k-keys"></div>
+    </div>
+    <p class="lede" data-i18n="kNote"></p>
+  </div></section>
+
+  <!-- HIJRI -->
+  <section class="panel" id="tool-hijri" hidden><div class="ruler"></div><div class="pbody">
+    <h2 data-i18n="nHijri"></h2>
+    <div class="sub"><span class="lbl" data-i18n="hG2H"></span>
+      <label class="field" style="max-width:260px"><input id="h-g" type="date" aria-label="Gregorian date"></label>
+      <div class="result" id="h-g-r"></div></div>
+    <div class="sub"><span class="lbl" data-i18n="hH2G"></span>
+      <div class="row">
+        <label class="field"><span data-i18n="hDay"></span><input id="h-d" type="number" min="1" max="30" inputmode="numeric"></label>
+        <label class="field"><span data-i18n="hMonth"></span><select id="h-m"></select></label>
+        <label class="field"><span data-i18n="hYear"></span><input id="h-y" type="number" min="1300" max="1600" inputmode="numeric"></label>
+      </div>
+      <div class="result" id="h-h-r"></div></div>
+    <p class="lede" data-i18n="hNote"></p>
+  </div></section>
+
+  <!-- ZAKAT -->
+  <section class="panel" id="tool-zakat" hidden><div class="ruler"></div><div class="pbody">
+    <h2 data-i18n="nZakat"></h2>
+    <div class="row">
+      <label class="field"><span data-i18n="zCash"></span><input id="z-cash" type="number" min="0" step="any" inputmode="decimal" value="8000"></label>
+      <label class="field"><span data-i18n="zGold"></span><input id="z-gold" type="number" min="0" step="any" inputmode="decimal" value="30"></label>
+      <label class="field"><span data-i18n="zPrice"></span><input id="z-price" type="number" min="0" step="any" inputmode="decimal" value="110"></label>
+      <label class="field"><span data-i18n="zInv"></span><input id="z-inv" type="number" min="0" step="any" inputmode="decimal" value="2000"></label>
+      <label class="field"><span data-i18n="zDebt"></span><input id="z-debt" type="number" min="0" step="any" inputmode="decimal" value="500"></label>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="z-net">0</b><span data-i18n="zNet"></span></div>
+      <div class="stat"><b id="z-nisab">0</b><span data-i18n="zNisab"></span></div>
+      <div class="stat"><b id="z-due">0</b><span data-i18n="zDue"></span></div>
+    </div>
+    <div class="status" id="z-msg" role="status"></div>
+    <p class="lede" data-i18n="zNote"></p>
+  </div></section>
+
+  <!-- END OF SERVICE -->
+  <section class="panel" id="tool-eosb" hidden><div class="ruler"></div><div class="pbody">
+    <h2 data-i18n="nEosb"></h2>
+    <div class="row">
+      <label class="field"><span data-i18n="eCountry"></span><select id="e-c"><option value="sa" data-i18n="eSA"></option><option value="ae" data-i18n="eAE"></option></select></label>
+      <label class="field"><span data-i18n="eW"></span><input id="e-w" type="number" min="0" step="any" inputmode="decimal" value="8000"></label>
+      <label class="field"><span data-i18n="eY"></span><input id="e-y" type="number" min="0" step="any" inputmode="decimal" value="7.5"></label>
+      <label class="field"><span data-i18n="eR"></span><select id="e-r"><option value="end" data-i18n="eEnd"></option><option value="resign" data-i18n="eRes"></option></select></label>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="e-amt">0</b><span data-i18n="eAmt"></span></div>
+      <div class="stat"><b id="e-mon">0</b><span data-i18n="eMon"></span></div>
+    </div>
+    <p class="lede" id="e-note"></p>
+    <p class="lede" data-i18n="eDisc"></p>
+  </div></section>
+
+  <!-- NUMBER TO WORDS -->
+  <section class="panel" id="tool-numwords" hidden><div class="ruler"></div><div class="pbody">
+    <h2 data-i18n="nNum"></h2>
+    <label class="field" style="max-width:320px"><span data-i18n="nwIn"></span><input id="nw-in" type="text" inputmode="decimal" dir="ltr" autocomplete="off" value="12345.67"></label>
+    <div class="sub"><span class="lbl" data-i18n="nwEn"></span><div class="result" id="nw-en" dir="ltr" lang="en"></div>
+      <div class="btns"><button class="ghost" id="nw-en-c" type="button" data-i18n="gCopy"></button></div></div>
+    <div class="sub"><span class="lbl" data-i18n="nwAr"></span><div class="result" id="nw-ar" dir="rtl" lang="ar"></div>
+      <div class="btns"><button class="ghost" id="nw-ar-c" type="button" data-i18n="gCopy"></button></div></div>
+    <div class="status" id="nw-msg" role="status"></div>
+  </div></section>
+
+  <!-- DIACRITICS -->
+  <section class="panel" id="tool-tashkeel" hidden><div class="ruler"></div><div class="pbody">
+    <h2 data-i18n="nTash"></h2>
+    <label class="field"><span data-i18n="xIn"></span><textarea id="x-in" dir="rtl" lang="ar">اللُّغَةُ العَرَبِيَّةُ لُغَةٌ جَمِيلَةٌ، والخَـــطُّ العَرَبِيُّ فَنٌّ رَفِيعٌ.</textarea></label>
+    <div class="checks">
+      <label><input id="x-tash" type="checkbox" checked><span data-i18n="xTash"></span></label>
+      <label><input id="x-tat" type="checkbox" checked><span data-i18n="xTat"></span></label>
+      <label><input id="x-alef" type="checkbox"><span data-i18n="xAlef"></span></label>
+    </div>
+    <label class="field"><span data-i18n="xOut"></span><textarea id="x-out" dir="rtl" lang="ar" readonly></textarea></label>
+    <div class="btns"><button class="btn" id="x-copy" type="button" data-i18n="gCopy"></button></div>
+    <div class="status" id="x-msg" role="status"></div>
+  </div></section>
+
+  <!-- UNITS -->
+  <section class="panel" id="tool-units" hidden><div class="ruler"></div><div class="pbody">
+    <h2 data-i18n="nUnits"></h2>
+    <div class="row">
+      <label class="field"><span data-i18n="uCat"></span><select id="u-cat"></select></label>
+      <label class="field"><span data-i18n="uVal"></span><input id="u-val" type="number" step="any" inputmode="decimal" value="10"></label>
+      <label class="field"><span data-i18n="uFrom"></span><select id="u-from"></select></label>
+      <label class="field"><span data-i18n="uTo"></span><select id="u-to"></select></label>
+    </div>
+    <div class="btns"><button class="ghost" id="u-swap" type="button" data-i18n="uSwap"></button></div>
+    <div class="result" id="u-r" dir="ltr"></div>
+  </div></section>
+
+  <!-- BMI -->
+  <section class="panel" id="tool-bmi" hidden><div class="ruler"></div><div class="pbody">
+    <h2 data-i18n="nBmi"></h2>
+    <div class="row">
+      <label class="field"><span data-i18n="bSys"></span><select id="b-sys"><option value="m" data-i18n="bMetric"></option><option value="i" data-i18n="bImp"></option></select></label>
+      <label class="field"><span id="b-hl"></span><input id="b-h" type="number" min="0" step="any" inputmode="decimal" value="170"></label>
+      <label class="field"><span id="b-wl"></span><input id="b-w" type="number" min="0" step="any" inputmode="decimal" value="70"></label>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="b-bmi">0</b><span data-i18n="bBmi"></span></div>
+      <div class="stat"><b id="b-cat" style="font-family:var(--body);font-size:1.15rem">-</b><span data-i18n="bCat"></span></div>
+      <div class="stat"><b id="b-range" style="font-size:1.05rem">-</b><span data-i18n="bRange"></span></div>
+    </div>
+    <p class="lede" data-i18n="bNote"></p>
+  </div></section>
+
+  <!-- CASE -->
+  <section class="panel" id="tool-case" hidden><div class="ruler"></div><div class="pbody">
+    <h2 data-i18n="nCase"></h2>
+    <label class="field"><span data-i18n="wIn"></span><textarea id="cs-in">the quick brown fox jumps over the lazy dog</textarea></label>
+    <div class="filters" id="cs-btns" style="padding:0">
+      <button class="chip" type="button" data-case="upper">UPPER CASE</button>
+      <button class="chip" type="button" data-case="lower">lower case</button>
+      <button class="chip" type="button" data-case="title" aria-pressed="true">Title Case</button>
+      <button class="chip" type="button" data-case="sentence">Sentence case</button>
+      <button class="chip" type="button" data-case="camel">camelCase</button>
+      <button class="chip" type="button" data-case="snake">snake_case</button>
+      <button class="chip" type="button" data-case="kebab">kebab-case</button>
+    </div>
+    <label class="field"><span data-i18n="xOut"></span><textarea id="cs-out" readonly></textarea></label>
+    <div class="btns"><button class="btn" id="cs-copy" type="button" data-i18n="gCopy"></button></div>
+    <div class="status" id="cs-msg" role="status"></div>
+  </div></section>
+
+  <!-- JSON -->
+  <section class="panel" id="tool-json" hidden><div class="ruler"></div><div class="pbody">
+    <h2 data-i18n="nJson"></h2>
+    <label class="field"><span>JSON</span><textarea class="mono" id="j-in" dir="ltr" spellcheck="false">{"name":"Wasila","free":true,"tools":["json","qr","calculator"],"limits":{"upload":false}}</textarea></label>
+    <div class="btns">
+      <button class="btn" id="j-fmt" type="button" data-i18n="jFormat"></button>
+      <button class="ghost" id="j-min" type="button" data-i18n="jMin"></button>
+      <button class="ghost" id="j-copy" type="button" data-i18n="gCopy"></button>
+    </div>
+    <div class="status" id="j-msg" role="status"></div>
+    <label class="field"><span data-i18n="xOut"></span><textarea class="mono" id="j-out" dir="ltr" readonly></textarea></label>
+  </div></section>
+
+  <!-- QR -->
+  <section class="panel" id="tool-qr" hidden><div class="ruler"></div><div class="pbody">
+    <h2 data-i18n="nQr"></h2>
+    <div class="row">
+      <label class="field" style="grid-column:1/-1"><span data-i18n="qIn"></span><input id="q-in" type="text" autocomplete="off" value="https://example.com"></label>
+      <label class="field"><span data-i18n="qSize"></span><select id="q-size"><option value="200">200 px</option><option value="300" selected>300 px</option><option value="400">400 px</option></select></label>
+    </div>
+    <div><div id="q-box"></div></div>
+    <div class="btns"><button class="btn" id="q-dl" type="button" data-i18n="qDl"></button></div>
+    <div class="status" id="q-msg" role="status"></div>
+  </div></section>
+
+<section class="seo"><h2>How to use it</h2><ol><li>Enter the loan amount.</li><li>Enter the yearly interest rate and the term in years.</li><li>Read the monthly payment, total paid and total interest.</li></ol><h2>Frequently asked questions</h2><h3>What kind of loan does it assume?</h3><p>A fixed-rate loan with equal monthly payments.</p><h3>Will my bank&#x27;s figure match exactly?</h3><p>It may differ, because banks add fees and insurance or use a different method to apply interest.</p><h3>Does it work for any currency?</h3><p>Yes. It only works with numbers, so use any currency you like.</p></section>
+<h2 class="sech">More free tools</h2>
+<div class="filters" id="filters">
+    <button class="chip" type="button" data-f="all" aria-pressed="true" data-i18n="fAll"></button>
+    <button class="chip" type="button" data-f="ar" aria-pressed="false" data-i18n="fAr"></button>
+    <button class="chip" type="button" data-f="calc" aria-pressed="false" data-i18n="fCalc"></button>
+    <button class="chip" type="button" data-f="text" aria-pressed="false" data-i18n="fText"></button>
+    <button class="chip" type="button" data-f="files" aria-pressed="false" data-i18n="fFiles"></button>
+    <input id="find" class="find" type="text" data-ph="find" aria-label="Search" autocomplete="off">
+  </div>
+
+  <nav class="tools" id="nav" aria-label="Tools">
+    <a href="../calculator/" data-tool="calc" data-cat="calc"><b data-i18n="nCalc"></b><span data-i18n="dCalc"></span></a>
+    <a href="../word-counter/" data-tool="words" data-cat="text"><b data-i18n="nWords"></b><span data-i18n="dWords"></span></a>
+    <a href="../hijri-date-converter/" data-tool="hijri" data-cat="ar"><b data-i18n="nHijri"></b><span data-i18n="dHijri"></span></a>
+    <a href="../zakat-calculator/" data-tool="zakat" data-cat="ar"><b data-i18n="nZakat"></b><span data-i18n="dZakat"></span></a>
+    <a href="../end-of-service-calculator/" data-tool="eosb" data-cat="ar"><b data-i18n="nEosb"></b><span data-i18n="dEosb"></span></a>
+    <a href="../number-to-words/" data-tool="numwords" data-cat="ar"><b data-i18n="nNum"></b><span data-i18n="dNum"></span></a>
+    <a href="../arabic-diacritics-remover/" data-tool="tashkeel" data-cat="ar"><b data-i18n="nTash"></b><span data-i18n="dTash"></span></a>
+    <a href="../percentage-calculator/" data-tool="percent" data-cat="calc"><b data-i18n="nPercent"></b><span data-i18n="dPercent"></span></a>
+    <a href="../age-calculator/" data-tool="age" data-cat="calc"><b data-i18n="nAge"></b><span data-i18n="dAge"></span></a>
+    <a href="../loan-calculator/" data-tool="loan" data-cat="calc"><b data-i18n="nLoan"></b><span data-i18n="dLoan"></span></a>
+    <a href="../unit-converter/" data-tool="units" data-cat="calc"><b data-i18n="nUnits"></b><span data-i18n="dUnits"></span></a>
+    <a href="../bmi-calculator/" data-tool="bmi" data-cat="calc"><b data-i18n="nBmi"></b><span data-i18n="dBmi"></span></a>
+    <a href="../case-converter/" data-tool="case" data-cat="text"><b data-i18n="nCase"></b><span data-i18n="dCase"></span></a>
+    <a href="../json-formatter/" data-tool="json" data-cat="text"><b data-i18n="nJson"></b><span data-i18n="dJson"></span></a>
+    <a href="../password-generator/" data-tool="password" data-cat="files"><b data-i18n="nPass"></b><span data-i18n="dPass"></span></a>
+    <a href="../qr-code-generator/" data-tool="qr" data-cat="files"><b data-i18n="nQr"></b><span data-i18n="dQr"></span></a>
+    <a href="../image-compressor/" data-tool="compress" data-cat="files"><b data-i18n="nComp"></b><span data-i18n="dComp"></span></a>
+    <a href="../images-to-pdf/" data-tool="pdf" data-cat="files"><b data-i18n="nPdf"></b><span data-i18n="dPdf"></span></a>
+  </nav>
+</main>
+
+<footer><div class="wrap"><div class="flinks"><a href="../privacy/">Privacy policy</a><a href="../about/">About</a></div><div>Free, no sign-up. Everything runs on your device.</div></div></footer>
+
+<script>window.__LANG__="en";window.__TOOL__="loan";window.__ALT__="../ar/loan-calculator/";</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function(){
+const T={
+en:{brand:"Wasila",heroTitle:"Free tools that run in your browser",heroSub:"Calculators, Arabic tools, converters and file tools. Nothing is uploaded, so your text and files stay on your device.",
+nWords:"Word counter",dWords:"Words, characters, reading time",nPercent:"Percentage calculator",dPercent:"Share, ratio and change",nAge:"Age calculator",dAge:"Exact age and next birthday",nLoan:"Loan calculator",dLoan:"Monthly payment and interest",nPass:"Password generator",dPass:"Strong random passwords",nComp:"Image compressor",dComp:"Shrink JPG, PNG and WebP",nPdf:"Images to PDF",dPdf:"Combine pictures into one file",
+clear:"Clear",wIn:"Your text",wPh:"Type or paste text here",sWords:"Words",sChars:"Characters",sNoSp:"Without spaces",sSent:"Sentences",sPara:"Paragraphs",sRead:"Reading time",min:"min",lessMin:"< 1 min",
+wSample:"Wasila runs every tool in your browser. Paste any text here to count its words, characters, sentences and paragraphs.\n\nThe reading time updates as you type.",
+pA1:"What is",pA2:"% of",pB2:"is what percent of",pC1:"Change from",pC2:"to",inc:"increase",dec:"decrease",noChange:"No change",needVals:"Enter both numbers",divZero:"Can't divide by zero",
+aBirth:"Date of birth",aY:"Years",aM:"Months",aD:"Days",aTotal:"Total days lived",aNext:"Days to next birthday",aFuture:"That date is in the future.",aToday:"Happy birthday! Today is the day.",
+lAmt:"Loan amount",lRate:"Annual interest rate (%)",lYears:"Term (years)",lMonthly:"Monthly payment",lTotal:"Total paid",lInt:"Total interest",lNote:"Fixed rate, equal monthly payments. Works with any currency.",
+gNew:"Generate",gCopy:"Copy",gCopied:"Copied to clipboard",gCopyFail:"Select the password and copy it",gLen:"Length",gUp:"Uppercase (A-Z)",gLow:"Lowercase (a-z)",gNum:"Numbers (0-9)",gSym:"Symbols (!@#)",gStrength:"Strength",gNone:"Select at least one type",stWeak:"Weak",stFair:"Fair",stGood:"Good",stStrong:"Strong",
+cDrop:"Drop images here or click to choose",cDropSub:"JPG, PNG, WebP. Processed on your device.",cQ:"Quality",cW:"Max width",cWorig:"Original",cF:"Format",cEmpty:"No images yet.",cDl:"Download",cSaved:"saved",cTotal:"Total",cErr:"Couldn't read this image",
+pdDrop:"Drop images here or click to add",pdSize:"Page size",pdFit:"Fit to image",pdMargin:"Margin",pdM0:"None",pdM1:"Small",pdM2:"Medium",pdMake:"Create PDF",pdEmpty:"Add images to start, then set the order with the arrows.",pdBusy:"Building PDF...",pdDone:"PDF ready",pages:"pages",pdLib:"The PDF library didn't load. Check your connection and reload.",up:"Move up",down:"Move down",remove:"Remove",
+fAll:"All",fAr:"Arabic",fCalc:"Calculators",fText:"Text and code",fFiles:"Files and more",find:"Search tools",
+nCalc:"Calculator",dCalc:"Scientific, works with your keyboard",nHijri:"Hijri date converter",dHijri:"Hijri to Gregorian and back",nZakat:"Zakat calculator",dZakat:"Cash, gold and investments",nEosb:"End of service calculator",dEosb:"Saudi Arabia and UAE",nNum:"Number to words",dNum:"In English and Arabic",nTash:"Arabic diacritics remover",dTash:"Strip tashkeel and tatweel",nUnits:"Unit converter",dUnits:"Length, weight, temperature and more",nBmi:"BMI calculator",dBmi:"Body mass index",nCase:"Case converter",dCase:"UPPER, Title, camelCase and more",nJson:"JSON formatter",dJson:"Format, minify, validate",nQr:"QR code generator",dQr:"Turn a link or text into a QR",
+kDeg:"Degrees (off means radians)",kErr:"Check the expression",kNote:"Type with your keyboard or tap the keys. The % key divides by 100.",
+hG2H:"Gregorian to Hijri",hH2G:"Hijri to Gregorian",hDay:"Day",hMonth:"Month",hYear:"Year",hAH:"AH",hBad:"That Hijri date doesn't exist or is out of range.",hNote:"Uses the Umm al-Qura calendar. A local moon sighting can differ by one day.",
+zCash:"Cash and savings",zGold:"Gold you own (grams)",zPrice:"Gold price per gram today",zInv:"Investments and trade goods",zDebt:"Debts you owe now",zNet:"Net wealth",zNisab:"Nisab (85 g of gold)",zDue:"Zakat due (2.5%)",zOver:"Your wealth reaches the nisab. Zakat is due if you held it for a full lunar year.",zUnder:"Your wealth is below the nisab, so no zakat is due.",zNeedPrice:"Enter today's gold price per gram to calculate.",zNote:"Sample numbers are shown. Use your own currency. For a ruling on your case, ask a scholar.",
+eCountry:"Country",eSA:"Saudi Arabia",eAE:"UAE",eW:"Last monthly wage",eY:"Years of service",eR:"How the job ended",eEnd:"Contract ended or employer terminated",eRes:"Employee resigned",eAmt:"End of service award",eMon:"In months of wage",
+eNoteSA:"Saudi rule: half a month per year for the first 5 years, a full month per year after. Resignation pays a third after 2 years, two thirds after 5, and the full amount after 10.",eNoteAE:"UAE rule: 21 days of basic wage per year for the first 5 years, 30 days per year after, capped at 2 years of wages. Use your basic wage, not the total package.",eDisc:"An estimate only. Your contract and recent rule changes can change the result.",
+nwIn:"Number",nwBad:"Enter a number up to 15 digits",nwEn:"English",nwAr:"Arabic",
+xIn:"Arabic text",xTash:"Remove diacritics",xTat:"Remove tatweel",xAlef:"Normalize alef (to plain alef)",xOut:"Result",xRem:"characters removed",
+uCat:"Type",uVal:"Value",uFrom:"From",uTo:"To",uSwap:"Swap",uLength:"Length",uWeight:"Weight",uVolume:"Volume",uSpeed:"Speed",uArea:"Area",uTemp:"Temperature",
+bSys:"Units",bMetric:"Metric (cm, kg)",bImp:"Imperial (in, lb)",bHcm:"Height (cm)",bHin:"Height (in)",bWkg:"Weight (kg)",bWlb:"Weight (lb)",bBmi:"BMI",bCat:"Category",bRange:"Healthy weight range",bUnder:"Underweight",bNormal:"Normal",bOver:"Overweight",bObese:"Obese",bNote:"A screening number, not a diagnosis. Ask a doctor about your health.",
+jFormat:"Format",jMin:"Minify",jOk:"Valid JSON",jBad:"Invalid JSON:",
+qIn:"Text or link",qSize:"Size",qDl:"Download PNG",qLib:"The QR library didn't load. Reload the page.",qLong:"That text is too long for a QR code.",
+foot:"Free, no sign-up. Everything runs on your device."},
+ar:{brand:"وسيلة",heroTitle:"أدوات مجانية تعمل داخل متصفحك",heroSub:"حاسبات وأدوات عربية ومحوّلات وأدوات ملفات. لا يتم رفع أي شيء، فتبقى نصوصك وملفاتك على جهازك.",
+nWords:"عدّاد الكلمات",dWords:"كلمات وأحرف ووقت القراءة",nPercent:"حاسبة النسبة المئوية",dPercent:"النسبة والتغيّر",nAge:"حاسبة العمر",dAge:"عمرك بالتفصيل وعيد ميلادك",nLoan:"حاسبة القرض",dLoan:"القسط الشهري والفائدة",nPass:"مولّد كلمات المرور",dPass:"كلمات مرور عشوائية وقوية",nComp:"ضاغط الصور",dComp:"تصغير حجم JPG وPNG وWebP",nPdf:"تحويل الصور إلى PDF",dPdf:"دمج الصور في ملف واحد",
+clear:"مسح",wIn:"النص",wPh:"اكتب أو الصق النص هنا",sWords:"كلمات",sChars:"أحرف",sNoSp:"بدون مسافات",sSent:"جمل",sPara:"فقرات",sRead:"وقت القراءة",min:"د",lessMin:"أقل من دقيقة",
+wSample:"وسيلة تشغّل كل أداة داخل متصفحك. الصق أي نص هنا لحساب الكلمات والأحرف والجمل والفقرات.\n\nيتحدّث وقت القراءة أثناء الكتابة.",
+pA1:"كم يساوي",pA2:"% من",pB2:"تمثّل كم بالمئة من",pC1:"التغيّر من",pC2:"إلى",inc:"زيادة",dec:"انخفاض",noChange:"لا يوجد تغيّر",needVals:"أدخل الرقمين",divZero:"لا يمكن القسمة على صفر",
+aBirth:"تاريخ الميلاد",aY:"سنوات",aM:"أشهر",aD:"أيام",aTotal:"إجمالي الأيام",aNext:"يوم لعيد ميلادك القادم",aFuture:"هذا التاريخ في المستقبل.",aToday:"كل عام وأنت بخير! اليوم هو عيد ميلادك.",
+lAmt:"مبلغ القرض",lRate:"معدل الفائدة السنوي (%)",lYears:"المدة (بالسنوات)",lMonthly:"القسط الشهري",lTotal:"إجمالي المدفوع",lInt:"إجمالي الفائدة",lNote:"فائدة ثابتة وأقساط شهرية متساوية. تناسب أي عملة.",
+gNew:"توليد",gCopy:"نسخ",gCopied:"تم النسخ",gCopyFail:"حدّد كلمة المرور وانسخها",gLen:"الطول",gUp:"أحرف كبيرة (A-Z)",gLow:"أحرف صغيرة (a-z)",gNum:"أرقام (0-9)",gSym:"رموز (!@#)",gStrength:"القوة",gNone:"اختر نوعًا واحدًا على الأقل",stWeak:"ضعيفة",stFair:"مقبولة",stGood:"جيدة",stStrong:"قوية",
+cDrop:"أسقط الصور هنا أو اضغط للاختيار",cDropSub:"JPG وPNG وWebP. تتم المعالجة على جهازك.",cQ:"الجودة",cW:"أقصى عرض",cWorig:"الأصلي",cF:"الصيغة",cEmpty:"لا توجد صور بعد.",cDl:"تنزيل",cSaved:"توفير",cTotal:"الإجمالي",cErr:"تعذّرت قراءة هذه الصورة",
+pdDrop:"أسقط الصور هنا أو اضغط للإضافة",pdSize:"حجم الصفحة",pdFit:"حسب الصورة",pdMargin:"الهامش",pdM0:"بدون",pdM1:"صغير",pdM2:"متوسط",pdMake:"إنشاء PDF",pdEmpty:"أضف صورًا للبدء، ثم رتّبها بالأسهم.",pdBusy:"جارٍ إنشاء الملف...",pdDone:"الملف جاهز",pages:"صفحات",pdLib:"لم تُحمَّل مكتبة PDF. تحقق من الاتصال وأعد التحميل.",up:"تحريك لأعلى",down:"تحريك لأسفل",remove:"إزالة",
+fAll:"الكل",fAr:"عربي",fCalc:"حاسبات",fText:"نصوص وبرمجة",fFiles:"ملفات وأخرى",find:"ابحث عن أداة",
+nCalc:"الآلة الحاسبة",dCalc:"علمية وتعمل بلوحة المفاتيح",nHijri:"محوّل التاريخ الهجري",dHijri:"هجري إلى ميلادي والعكس",nZakat:"حاسبة الزكاة",dZakat:"النقد والذهب والاستثمارات",nEosb:"حاسبة مكافأة نهاية الخدمة",dEosb:"السعودية والإمارات",nNum:"الأرقام إلى كلمات",dNum:"بالإنجليزية والعربية",nTash:"حذف التشكيل",dTash:"إزالة التشكيل والتطويل",nUnits:"محوّل الوحدات",dUnits:"الطول والوزن والحرارة وغيرها",nBmi:"حاسبة كتلة الجسم",dBmi:"مؤشر كتلة الجسم",nCase:"محوّل حالة الأحرف",dCase:"كبيرة وصغيرة وعنوان وغيرها",nJson:"منسّق JSON",dJson:"تنسيق وضغط وفحص",nQr:"مولّد رمز QR",dQr:"حوّل رابطًا أو نصًا إلى QR",
+kDeg:"درجات (إيقافه يعني راديان)",kErr:"تحقق من المعادلة",kNote:"اكتب بلوحة المفاتيح أو اضغط الأزرار. زر % يقسم على 100.",
+hG2H:"من ميلادي إلى هجري",hH2G:"من هجري إلى ميلادي",hDay:"اليوم",hMonth:"الشهر",hYear:"السنة",hAH:"هـ",hBad:"هذا التاريخ الهجري غير موجود أو خارج النطاق.",hNote:"يعتمد على تقويم أم القرى. رؤية الهلال المحلية قد تختلف بيوم.",
+zCash:"النقد والمدخرات",zGold:"الذهب الذي تملكه (جرام)",zPrice:"سعر جرام الذهب اليوم",zInv:"الاستثمارات وبضائع التجارة",zDebt:"الديون المستحقة عليك الآن",zNet:"صافي المال",zNisab:"النصاب (85 جرام ذهب)",zDue:"الزكاة المستحقة (2.5%)",zOver:"مالك بلغ النصاب. تجب الزكاة إذا مرّ عليه عام هجري كامل.",zUnder:"مالك أقل من النصاب، فلا زكاة عليك.",zNeedPrice:"أدخل سعر جرام الذهب اليوم للحساب.",zNote:"الأرقام المعروضة أمثلة. استخدم عملتك. للفتوى في حالتك اسأل أهل العلم.",
+eCountry:"الدولة",eSA:"السعودية",eAE:"الإمارات",eW:"آخر أجر شهري",eY:"سنوات الخدمة",eR:"سبب انتهاء العمل",eEnd:"انتهاء العقد أو إنهاء من صاحب العمل",eRes:"استقالة الموظف",eAmt:"مكافأة نهاية الخدمة",eMon:"بعدد الأشهر",
+eNoteSA:"النظام السعودي: نصف شهر عن كل سنة من أول 5 سنوات، وشهر كامل عن كل سنة بعدها. عند الاستقالة: الثلث بعد سنتين، والثلثان بعد 5 سنوات، والكامل بعد 10 سنوات.",eNoteAE:"النظام الإماراتي: 21 يومًا من الأجر الأساسي عن كل سنة من أول 5 سنوات، و30 يومًا عن كل سنة بعدها، بحد أقصى أجر سنتين. استخدم الأجر الأساسي وليس الإجمالي.",eDisc:"تقدير فقط. العقد والتعديلات الحديثة قد تغيّر النتيجة.",
+nwIn:"الرقم",nwBad:"أدخل رقمًا حتى 15 خانة",nwEn:"الإنجليزية",nwAr:"العربية",
+xIn:"النص العربي",xTash:"حذف التشكيل",xTat:"حذف التطويل",xAlef:"توحيد الألف (إلى ألف عادية)",xOut:"النتيجة",xRem:"حرفًا محذوفًا",
+uCat:"النوع",uVal:"القيمة",uFrom:"من",uTo:"إلى",uSwap:"عكس",uLength:"الطول",uWeight:"الوزن",uVolume:"الحجم",uSpeed:"السرعة",uArea:"المساحة",uTemp:"الحرارة",
+bSys:"الوحدات",bMetric:"متري (سم، كجم)",bImp:"إمبراطوري (بوصة، رطل)",bHcm:"الطول (سم)",bHin:"الطول (بوصة)",bWkg:"الوزن (كجم)",bWlb:"الوزن (رطل)",bBmi:"المؤشر",bCat:"التصنيف",bRange:"نطاق الوزن الصحي",bUnder:"نقص وزن",bNormal:"طبيعي",bOver:"زيادة وزن",bObese:"سمنة",bNote:"رقم استرشادي وليس تشخيصًا. استشر طبيبك بخصوص صحتك.",
+jFormat:"تنسيق",jMin:"ضغط",jOk:"JSON صحيح",jBad:"JSON غير صحيح:",
+qIn:"النص أو الرابط",qSize:"الحجم",qDl:"تنزيل PNG",qLib:"لم تُحمَّل مكتبة QR. أعد تحميل الصفحة.",qLong:"النص أطول من أن يتّسع في رمز QR.",
+foot:"مجاني وبدون تسجيل. كل شيء يعمل على جهازك."}
+};
+const $=id=>document.getElementById(id);
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let lang=LS.get('wasila-lang');
+if(lang!=='ar'&&lang!=='en')lang=(navigator.language||'en').toLowerCase().indexOf('ar')===0?'ar':'en';
+if(window.__LANG__==='ar'||window.__LANG__==='en')lang=window.__LANG__;
+const FIXED=typeof window.__TOOL__==='string';
+const t=k=>(T[lang]&&T[lang][k])||T.en[k]||k;
+const loc=()=>lang==='ar'?'ar-EG-u-nu-latn':'en-US';
+const nf=(n,d)=>new Intl.NumberFormat(loc(),{maximumFractionDigits:d==null?2:d}).format(n);
+const size=b=>b<1024?b+' B':b<1048576?nf(b/1024,1)+' KB':nf(b/1048576,2)+' MB';
+const num=id=>{const v=$(id).value;return v===''?NaN:parseFloat(v)};
+
+/* ---------- word counter ---------- */
+let wSample=true;
+function calcWords(){
+  const s=$('w-in').value;
+  const words=(s.match(/\S+/g)||[]).length;
+  $('w-words').textContent=nf(words,0);
+  $('w-chars').textContent=nf(s.length,0);
+  $('w-nosp').textContent=nf(s.replace(/\s/g,'').length,0);
+  $('w-sent').textContent=nf(s.split(/[.!?\u061F\u2026]+/).filter(x=>x.trim()).length,0);
+  $('w-para').textContent=nf(s.split(/\n\s*\n/).filter(x=>x.trim()).length,0);
+  const m=words/200;
+  $('w-read').textContent=words===0?'0 '+t('min'):m<1?t('lessMin'):nf(Math.ceil(m),0)+' '+t('min');
+}
+$('w-in').addEventListener('input',()=>{wSample=false;calcWords()});
+$('w-clear').addEventListener('click',()=>{$('w-in').value='';wSample=false;calcWords();$('w-in').focus()});
+
+/* ---------- percentage ---------- */
+function setR(id,txt,err){const e=$(id);e.textContent=txt;e.classList.toggle('err',!!err)}
+function calcPercent(){
+  let x=num('pa-x'),y=num('pa-y');
+  isNaN(x)||isNaN(y)?setR('pa-r',t('needVals'),1):setR('pa-r','= '+nf(x*y/100,4));
+  x=num('pb-x');y=num('pb-y');
+  if(isNaN(x)||isNaN(y))setR('pb-r',t('needVals'),1);
+  else if(y===0)setR('pb-r',t('divZero'),1);
+  else setR('pb-r','= '+nf(x/y*100,4)+'%');
+  x=num('pc-x');y=num('pc-y');
+  if(isNaN(x)||isNaN(y))setR('pc-r',t('needVals'),1);
+  else if(x===0)setR('pc-r',t('divZero'),1);
+  else{const c=(y-x)/Math.abs(x)*100;setR('pc-r',c===0?t('noChange'):nf(Math.abs(c),4)+'% '+(c>0?t('inc'):t('dec')))}
+}
+['pa-x','pa-y','pb-x','pb-y','pc-x','pc-y'].forEach(i=>$(i).addEventListener('input',calcPercent));
+
+/* ---------- age ---------- */
+function calcAge(){
+  const v=$('a-in').value,msg=$('a-msg');
+  const ids=['a-y','a-m','a-d','a-tot','a-next'];
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(v)){ids.forEach(i=>$(i).textContent='-');msg.textContent='';return}
+  const p=v.split('-').map(Number),now=new Date();
+  const by=p[0],bm=p[1]-1,bd=p[2];
+  const ty=now.getFullYear(),tm=now.getMonth(),td=now.getDate();
+  const todayU=Date.UTC(ty,tm,td),birthU=Date.UTC(by,bm,bd);
+  if(birthU>todayU){ids.forEach(i=>$(i).textContent='-');msg.textContent=t('aFuture');return}
+  let y=ty-by,m=tm-bm,d=td-bd;
+  if(d<0){m--;d+=new Date(ty,tm,0).getDate()}
+  if(m<0){y--;m+=12}
+  let next=Date.UTC(ty,bm,bd);if(next<todayU)next=Date.UTC(ty+1,bm,bd);
+  const left=Math.round((next-todayU)/86400000);
+  $('a-y').textContent=nf(y,0);$('a-m').textContent=nf(m,0);$('a-d').textContent=nf(d,0);
+  $('a-tot').textContent=nf(Math.round((todayU-birthU)/86400000),0);
+  $('a-next').textContent=nf(left,0);
+  msg.textContent=left===0?t('aToday'):'';
+}
+$('a-in').addEventListener('input',calcAge);
+
+/* ---------- loan ---------- */
+function calcLoan(){
+  const P=num('l-amt'),r=num('l-rate'),yrs=num('l-years'),n=Math.round(yrs*12);
+  const ids=['l-m','l-t','l-i'];
+  if(!(P>0)||!(n>0)||isNaN(r)||r<0){ids.forEach(i=>$(i).textContent='-');return}
+  const i=r/1200,pay=i===0?P/n:P*i/(1-Math.pow(1+i,-n));
+  $('l-m').textContent=nf(pay,2);$('l-t').textContent=nf(pay*n,2);$('l-i').textContent=nf(pay*n-P,2);
+}
+['l-amt','l-rate','l-years'].forEach(i=>$(i).addEventListener('input',calcLoan));
+
+/* ---------- password ---------- */
+const SETS={up:'ABCDEFGHIJKLMNOPQRSTUVWXYZ',low:'abcdefghijklmnopqrstuvwxyz',num:'0123456789',sym:'!@#$%^&*()-_=+[]{};:,.?'};
+function rnd(n){const max=Math.floor(4294967296/n)*n;let x;do{x=crypto.getRandomValues(new Uint32Array(1))[0]}while(x>=max);return x%n}
+let gBits=0;
+function genPass(){
+  const on=['up','low','num','sym'].filter(k=>$('g-'+k).checked),len=+$('g-len').value;
+  $('g-lenv').textContent=len;$('g-msg').textContent='';
+  if(!on.length){$('g-out').value='';gBits=0;$('g-msg').textContent=t('gNone');showStrength();return}
+  const pool=on.map(k=>SETS[k]).join('');
+  const out=on.map(k=>SETS[k][rnd(SETS[k].length)]);
+  while(out.length<len)out.push(pool[rnd(pool.length)]);
+  for(let i=out.length-1;i>0;i--){const j=rnd(i+1);[out[i],out[j]]=[out[j],out[i]]}
+  $('g-out').value=out.join('');
+  gBits=len*Math.log2(pool.length);
+  showStrength();
+}
+function showStrength(){
+  const b=gBits,k=b===0?'':b<40?'stWeak':b<60?'stFair':b<80?'stGood':'stStrong';
+  $('g-str').textContent=k?t(k):'-';
+  const bar=$('g-bar');bar.style.width=Math.min(100,b/1.28)+'%';
+  bar.style.background=b<40?'var(--bad)':b<60?'var(--warn)':'var(--good)';
+}
+$('g-new').addEventListener('click',genPass);
+['g-len','g-up','g-low','g-num','g-sym'].forEach(i=>$(i).addEventListener('input',genPass));
+$('g-copy').addEventListener('click',()=>{
+  const el=$('g-out');if(!el.value)return;
+  const fail=()=>{el.select();$('g-msg').textContent=t('gCopyFail')};
+  try{navigator.clipboard.writeText(el.value).then(()=>{$('g-msg').textContent=t('gCopied')},fail)}catch(e){fail()}
+});
+
+/* ---------- shared image helpers ---------- */
+function loadImg(url){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error('img'));im.src=url})}
+function dl(url,name){const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove()}
+function baseName(n){return n.replace(/\.[^.]+$/,'')}
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+
+/* ---------- image compressor ---------- */
+let cFiles=[],cOut=[],cRun=0;
+$('c-file').addEventListener('change',e=>{cFiles=[...e.target.files].filter(f=>/^image\//.test(f.type));runCompress()});
+['c-q','c-w','c-f'].forEach(i=>$(i).addEventListener('input',()=>{$('c-qv').textContent=Math.round(+$('c-q').value*100)+'%';runCompress()}));
+async function runCompress(){
+  const run=++cRun;cOut.forEach(o=>o.url&&URL.revokeObjectURL(o.url));cOut=[];renderCompress();
+  const q=+$('c-q').value,mw=+$('c-w').value,fmt=$('c-f').value;
+  for(const f of cFiles){
+    if(run!==cRun)return;
+    let rec;
+    try{
+      const src=URL.createObjectURL(f);const im=await loadImg(src);
+      let w=im.naturalWidth,h=im.naturalHeight;
+      if(mw&&w>mw){h=Math.round(h*mw/w);w=mw}
+      const cv=document.createElement('canvas');cv.width=w;cv.height=h;const cx=cv.getContext('2d');
+      if(fmt==='image/jpeg'){cx.fillStyle='#fff';cx.fillRect(0,0,w,h)}
+      cx.drawImage(im,0,0,w,h);
+      const blob=await new Promise(r=>cv.toBlob(r,fmt,q));
+      URL.revokeObjectURL(src);
+      if(run!==cRun)return;
+      const ext=blob.type==='image/jpeg'?'jpg':blob.type==='image/webp'?'webp':'png';
+      rec={name:baseName(f.name)+'-compressed.'+ext,orig:f.name,before:f.size,after:blob.size,url:URL.createObjectURL(blob)};
+    }catch(e){rec={orig:f.name,err:true}}
+    if(run!==cRun){if(rec.url)URL.revokeObjectURL(rec.url);return}
+    cOut.push(rec);renderCompress();
+  }
+}
+function renderCompress(){
+  const box=$('c-list');box.textContent='';
+  if(!cFiles.length){box.appendChild(el('div','empty',t('cEmpty')));$('c-total').textContent='';return}
+  let b=0,a=0;
+  cOut.forEach(o=>{
+    const row=el('div','item');
+    if(o.err){row.appendChild(el('div'));const mid=el('div');mid.appendChild(el('div','nm',o.orig));mid.appendChild(el('div','meta',t('cErr')));row.appendChild(mid);box.appendChild(row);return}
+    b+=o.before;a+=o.after;
+    const img=el('img');img.src=o.url;img.alt='';row.appendChild(img);
+    const mid=el('div');mid.appendChild(el('div','nm',o.orig));
+    const pct=Math.round((1-o.after/o.before)*100);
+    const meta=el('div','meta',size(o.before)+' \u2192 '+size(o.after)+'  ');
+    meta.appendChild(el('span','gain',pct>0?'-'+nf(pct,0)+'% '+t('cSaved'):'+'+nf(-pct,0)+'%'));
+    mid.appendChild(meta);row.appendChild(mid);
+    const acts=el('div','acts');const bt=el('button','btn sm',t('cDl'));bt.type='button';
+    bt.addEventListener('click',()=>dl(o.url,o.name));acts.appendChild(bt);row.appendChild(acts);
+    box.appendChild(row);
+  });
+  $('c-total').textContent=b?t('cTotal')+': '+size(b)+' \u2192 '+size(a)+' ('+(a<b?'-':'+')+nf(Math.abs(Math.round((1-a/b)*100)),0)+'%)':'';
+}
+
+/* ---------- images to PDF ---------- */
+let pFiles=[];
+$('p-file').addEventListener('change',e=>{
+  [...e.target.files].filter(f=>/^image\//.test(f.type)).forEach(f=>pFiles.push({file:f,url:URL.createObjectURL(f)}));
+  e.target.value='';$('p-msg').textContent='';renderPdfList();
+});
+function renderPdfList(){
+  const box=$('p-list');box.textContent='';
+  $('p-make').disabled=!pFiles.length;
+  if(!pFiles.length){box.appendChild(el('div','empty',t('pdEmpty')));return}
+  pFiles.forEach((p,i)=>{
+    const row=el('div','item');
+    const img=el('img');img.src=p.url;img.alt='';row.appendChild(img);
+    const mid=el('div');mid.appendChild(el('div','nm',p.file.name));mid.appendChild(el('div','meta',nf(i+1,0)+' \u00B7 '+size(p.file.size)));row.appendChild(mid);
+    const mv=el('div','mv acts');
+    [['\u2191','up',-1],['\u2193','down',1],['\u2715','remove',0]].forEach(([sym,key,d])=>{
+      const b=el('button',null,sym);b.type='button';b.setAttribute('aria-label',t(key));
+      b.addEventListener('click',()=>{
+        if(d===0){URL.revokeObjectURL(p.url);pFiles.splice(i,1)}
+        else{const j=i+d;if(j<0||j>=pFiles.length)return;[pFiles[i],pFiles[j]]=[pFiles[j],pFiles[i]]}
+        renderPdfList();
+      });
+      mv.appendChild(b);
+    });
+    row.appendChild(mv);box.appendChild(row);
+  });
+}
+$('p-make').addEventListener('click',async()=>{
+  const J=window.jspdf&&window.jspdf.jsPDF,msg=$('p-msg');
+  if(!J){msg.textContent=t('pdLib');return}
+  msg.textContent=t('pdBusy');$('p-make').disabled=true;
+  try{
+    const mode=$('p-size').value,mg=mode==='fit'?0:+$('p-margin').value;
+    const base={a4:[595.28,841.89],letter:[612,792]};
+    let doc=null;
+    for(const p of pFiles){
+      const im=await loadImg(p.url);
+      let iw=im.naturalWidth,ih=im.naturalHeight;
+      const cap=2400,k=Math.min(1,cap/Math.max(iw,ih));
+      const cv=document.createElement('canvas');cv.width=Math.round(iw*k);cv.height=Math.round(ih*k);
+      const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(im,0,0,cv.width,cv.height);
+      const data=cv.toDataURL('image/jpeg',0.9);
+      const land=iw>ih;
+      const dims=mode==='fit'?[Math.min(iw,ih)*0.75,Math.max(iw,ih)*0.75]:base[mode];
+      const orient=land?'l':'p';
+      if(!doc)doc=new J({orientation:orient,unit:'pt',format:dims});else doc.addPage(dims,orient);
+      const W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight();
+      const s=Math.min((W-2*mg)/iw,(H-2*mg)/ih),w=iw*s,h=ih*s;
+      doc.addImage(data,'JPEG',(W-w)/2,(H-h)/2,w,h);
+    }
+    doc.save('wasila-images.pdf');
+    msg.textContent=t('pdDone')+' ('+nf(pFiles.length,0)+' '+t('pages')+')';
+  }catch(e){msg.textContent=t('cErr')}
+  $('p-make').disabled=!pFiles.length;
+});
+
+/* ---------- pure logic (tested separately) ---------- */
+/*PURE-START*/
+function kEval(src,deg,ans){
+  const s=src.replace(/\s+/g,'').toLowerCase().replace(/\u00F7/g,'/').replace(/\u00D7/g,'*').replace(/\u2212/g,'-').replace(/\u03C0/g,'pi').replace(/\u221A/g,'sqrt');
+  if(!s)return null;
+  let i=0;
+  const fail=()=>{throw new Error('syntax')};
+  const rad=x=>deg?x*Math.PI/180:x;
+  const FN={sin:x=>Math.sin(rad(x)),cos:x=>Math.cos(rad(x)),tan:x=>Math.tan(rad(x)),sqrt:Math.sqrt,ln:Math.log,log:Math.log10,abs:Math.abs};
+  function expr(){let v=term();while(s[i]==='+'||s[i]==='-'){const o=s[i++],r=term();v=o==='+'?v+r:v-r}return v}
+  function term(){let v=unary();for(;;){const c=s[i];if(c==='*'||c==='/'){i++;const r=unary();v=c==='*'?v*r:v/r}else if(c&&/[a-z(]/.test(c)){v*=pow()}else break}return v}
+  function unary(){if(s[i]==='-'){i++;return -unary()}if(s[i]==='+'){i++;return unary()}return pow()}
+  function pow(){const b=post();if(s[i]==='^'){i++;return Math.pow(b,unary())}return b}
+  function post(){let v=atom();while(s[i]==='%'){i++;v/=100}return v}
+  function atom(){
+    const c=s[i];
+    if(c==='('){i++;const v=expr();if(s[i]===')')i++;else if(i<s.length)fail();return v}
+    if(c&&/[0-9.]/.test(c)){const m=/^(\d+\.?\d*|\.\d+)/.exec(s.slice(i));if(!m)fail();i+=m[0].length;return parseFloat(m[0])}
+    if(c&&/[a-z]/.test(c)){
+      const m=/^[a-z]+/.exec(s.slice(i))[0];i+=m.length;
+      if(m==='pi')return Math.PI;if(m==='e')return Math.E;if(m==='ans')return ans;
+      const f=FN[m];if(!f)fail();
+      if(s[i]!=='(')fail();
+      i++;const a=expr();if(s[i]===')')i++;else if(i<s.length)fail();
+      return f(a);
+    }
+    return fail();
+  }
+  const v=expr();
+  if(i<s.length)fail();
+  if(!isFinite(v))fail();
+  return v;
+}
+
+const E1=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+const E10=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+const ES=['','thousand','million','billion','trillion'];
+function groups(ip){const g=[];for(let e=ip.length;e>0;e-=3)g.unshift(parseInt(ip.slice(Math.max(0,e-3),e),10));return g}
+function en3(n){const p=[];if(n>=100){p.push(E1[Math.floor(n/100)]+' hundred');n%=100}if(n){if(n<20)p.push(E1[n]);else p.push(E10[Math.floor(n/10)]+(n%10?'-'+E1[n%10]:''))}return p.join(' ')}
+function numEn(ip,dp,neg){
+  const g=groups(ip),parts=[];
+  g.forEach((v,idx)=>{const k=g.length-1-idx;if(v)parts.push(en3(v)+(ES[k]?' '+ES[k]:''))});
+  let s=parts.length?parts.join(' '):'zero';
+  if(dp)s+=' point '+dp.split('').map(d=>E1[+d]).join(' ');
+  return (neg?'minus ':'')+s;
+}
+const AO=['\u0635\u0641\u0631','\u0648\u0627\u062D\u062F','\u0627\u062B\u0646\u0627\u0646','\u062B\u0644\u0627\u062B\u0629','\u0623\u0631\u0628\u0639\u0629','\u062E\u0645\u0633\u0629','\u0633\u062A\u0629','\u0633\u0628\u0639\u0629','\u062B\u0645\u0627\u0646\u064A\u0629','\u062A\u0633\u0639\u0629','\u0639\u0634\u0631\u0629','\u0623\u062D\u062F \u0639\u0634\u0631','\u0627\u062B\u0646\u0627 \u0639\u0634\u0631','\u062B\u0644\u0627\u062B\u0629 \u0639\u0634\u0631','\u0623\u0631\u0628\u0639\u0629 \u0639\u0634\u0631','\u062E\u0645\u0633\u0629 \u0639\u0634\u0631','\u0633\u062A\u0629 \u0639\u0634\u0631','\u0633\u0628\u0639\u0629 \u0639\u0634\u0631','\u062B\u0645\u0627\u0646\u064A\u0629 \u0639\u0634\u0631','\u062A\u0633\u0639\u0629 \u0639\u0634\u0631'];
+const AT=['','','\u0639\u0634\u0631\u0648\u0646','\u062B\u0644\u0627\u062B\u0648\u0646','\u0623\u0631\u0628\u0639\u0648\u0646','\u062E\u0645\u0633\u0648\u0646','\u0633\u062A\u0648\u0646','\u0633\u0628\u0639\u0648\u0646','\u062B\u0645\u0627\u0646\u0648\u0646','\u062A\u0633\u0639\u0648\u0646'];
+const AH=['','\u0645\u0626\u0629','\u0645\u0626\u062A\u0627\u0646','\u062B\u0644\u0627\u062B\u0645\u0626\u0629','\u0623\u0631\u0628\u0639\u0645\u0626\u0629','\u062E\u0645\u0633\u0645\u0626\u0629','\u0633\u062A\u0645\u0626\u0629','\u0633\u0628\u0639\u0645\u0626\u0629','\u062B\u0645\u0627\u0646\u0645\u0626\u0629','\u062A\u0633\u0639\u0645\u0626\u0629'];
+const AS=['','\u0623\u0644\u0641','\u0645\u0644\u064A\u0648\u0646','\u0645\u0644\u064A\u0627\u0631','\u062A\u0631\u064A\u0644\u064A\u0648\u0646'];
+const AD=['','\u0623\u0644\u0641\u0627\u0646','\u0645\u0644\u064A\u0648\u0646\u0627\u0646','\u0645\u0644\u064A\u0627\u0631\u0627\u0646','\u062A\u0631\u064A\u0644\u064A\u0648\u0646\u0627\u0646'];
+const AP=['','\u0622\u0644\u0627\u0641','\u0645\u0644\u0627\u064A\u064A\u0646','\u0645\u0644\u064A\u0627\u0631\u0627\u062A','\u062A\u0631\u064A\u0644\u064A\u0648\u0646\u0627\u062A'];
+const AA=['','\u0623\u0644\u0641\u064B\u0627','\u0645\u0644\u064A\u0648\u0646\u064B\u0627','\u0645\u0644\u064A\u0627\u0631\u064B\u0627','\u062A\u0631\u064A\u0644\u064A\u0648\u0646\u064B\u0627'];
+function ar3(n){
+  const h=Math.floor(n/100),r=n%100,p=[];
+  if(h)p.push(AH[h]);
+  if(r){if(r<20)p.push(AO[r]);else{const o=r%10,tn=Math.floor(r/10);p.push(o?AO[o]+' \u0648'+AT[tn]:AT[tn])}}
+  return p.join(' \u0648');
+}
+function numAr(ip,dp,neg){
+  const g=groups(ip),parts=[];
+  g.forEach((v,idx)=>{
+    const k=g.length-1-idx;if(!v)return;
+    if(k===0)parts.push(ar3(v));
+    else if(v===1)parts.push(AS[k]);
+    else if(v===2)parts.push(AD[k]);
+    else if(v<=10)parts.push(ar3(v)+' '+AP[k]);
+    else if(v<100)parts.push(ar3(v)+' '+AA[k]);
+    else parts.push((v===200?AH[2].replace('\u0627\u0646','\u0627'):ar3(v))+' '+AS[k]);
+  });
+  let s=parts.length?parts.join(' \u0648'):AO[0];
+  if(dp)s+=' \u0641\u0627\u0635\u0644 '+dp.split('').map(d=>AO[+d]).join(' ');
+  return (neg?'\u0633\u0627\u0644\u0628 ':'')+s;
+}
+
+const hFmt=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric',timeZone:'UTC'});
+function hOf(dt){const o={};hFmt.formatToParts(dt).forEach(p=>{if(p.type==='day'||p.type==='month'||p.type==='year')o[p.type]=+p.value});return o}
+function h2gDate(y,m,d){
+  const est=Math.round(y*0.970229+621.5774),start=Date.UTC(est-1,0,1,12);
+  for(let k=0;k<1100;k++){const dt=new Date(start+k*864e5),h=hOf(dt);if(h.year===y&&h.month===m&&h.day===d)return dt;if(h.year>y)break}
+  return null;
+}
+
+function eosbCalc(c,w,y,r){
+  let amt=0;
+  if(c==='sa'){
+    amt=y<=5?0.5*w*y:0.5*w*5+w*(y-5);
+    if(r==='resign')amt*=y<2?0:y<5?1/3:y<10?2/3:1;
+  }else{
+    if(y>=1){const dw=w/30;amt=y<=5?21*dw*y:21*dw*5+30*dw*(y-5);amt=Math.min(amt,24*w)}
+  }
+  return amt;
+}
+
+const cwords=s=>s.match(/[\p{L}\p{N}]+/gu)||[];
+const CASEFN={
+  upper:s=>s.toUpperCase(),
+  lower:s=>s.toLowerCase(),
+  title:s=>s.toLowerCase().replace(/(^|[^\p{L}\p{N}'])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()),
+  sentence:s=>s.toLowerCase().replace(/(^\s*|[.!?]\s+)(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()),
+  camel:s=>cwords(s.toLowerCase()).map((x,i)=>i?x.charAt(0).toUpperCase()+x.slice(1):x).join(''),
+  snake:s=>cwords(s.toLowerCase()).join('_'),
+  kebab:s=>cwords(s.toLowerCase()).join('-')
+};
+/*PURE-END*/
+
+/* ---------- shared bits for the new tools ---------- */
+function copyText(text,msg){
+  if(!text)return;
+  const fail=()=>{msg.textContent=t('gCopyFail');msg.classList.add('err')};
+  try{navigator.clipboard.writeText(text).then(()=>{msg.textContent=t('gCopied');msg.classList.remove('err')},fail)}catch(e){fail()}
+}
+
+/* ---------- calculator ---------- */
+let kAns=0;
+const KEYS=['sin(','cos(','tan(','\u221A(','^','ln(','log(','\u03C0','(',')','7','8','9','\u00F7','C','4','5','6','\u00D7','\u232B','1','2','3','\u2212','Ans','0','.','%','+','='];
+(function buildKeys(){
+  const box=$('k-keys');
+  KEYS.forEach(k=>{
+    const b=el('button',null,k.length>1&&k.slice(-1)==='('?k.slice(0,-1):k);b.type='button';b.dataset.k=k;
+    if('\u00F7\u00D7\u2212+^%'.indexOf(k)>-1)b.className='op';
+    else if(k==='=')b.className='eq';
+    else if(k.length>1&&k!=='Ans')b.className='fn';
+    box.appendChild(b);
+  });
+  box.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    const k=b.dataset.k,inp=$('k-in');
+    if(k==='C')inp.value='';
+    else if(k==='\u232B')inp.value=inp.value.slice(0,-1);
+    else if(k==='='){kUpdate(true);return}
+    else inp.value+=k;
+    kUpdate(false);
+  });
+})();
+function kUpdate(final){
+  const out=$('k-out'),src=$('k-in').value;
+  out.classList.remove('err');
+  if(!src.trim()){out.textContent='';return}
+  try{
+    const v=parseFloat(kEval(src,$('k-deg').checked,kAns).toPrecision(12));
+    out.textContent='= '+nf(v,10);
+    if(final){kAns=v;$('k-in').value=String(v)}
+  }catch(e){out.textContent=final?t('kErr'):'';if(final)out.classList.add('err')}
+}
+$('k-in').addEventListener('input',()=>kUpdate(false));
+$('k-in').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();kUpdate(true)}});
+$('k-deg').addEventListener('input',()=>kUpdate(false));
+
+/* ---------- hijri ---------- */
+const HM={
+  en:['Muharram','Safar','Rabi al-awwal','Rabi al-thani','Jumada al-awwal','Jumada al-thani','Rajab','Shaban','Ramadan','Shawwal','Dhu al-Qadah','Dhu al-Hijjah'],
+  ar:['\u0645\u062D\u0631\u0645','\u0635\u0641\u0631','\u0631\u0628\u064A\u0639 \u0627\u0644\u0623\u0648\u0644','\u0631\u0628\u064A\u0639 \u0627\u0644\u0622\u062E\u0631','\u062C\u0645\u0627\u062F\u0649 \u0627\u0644\u0623\u0648\u0644\u0649','\u062C\u0645\u0627\u062F\u0649 \u0627\u0644\u0622\u062E\u0631\u0629','\u0631\u062C\u0628','\u0634\u0639\u0628\u0627\u0646','\u0631\u0645\u0636\u0627\u0646','\u0634\u0648\u0627\u0644','\u0630\u0648 \u0627\u0644\u0642\u0639\u062F\u0629','\u0630\u0648 \u0627\u0644\u062D\u062C\u0629']
+};
+function fillMonths(){const s=$('h-m'),cur=s.value||'1';s.textContent='';HM[lang].forEach((n,i)=>{const o=el('option',null,n);o.value=String(i+1);s.appendChild(o)});s.value=cur}
+function hLong(dt){return new Intl.DateTimeFormat(lang==='ar'?'ar-SA-u-ca-islamic-umalqura-nu-latn':'en-u-ca-islamic-umalqura-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(dt)}
+function gLong(dt){return new Intl.DateTimeFormat(lang==='ar'?'ar-EG-u-nu-latn':'en-US',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(dt)}
+function calcHG(){
+  const v=$('h-g').value;
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(v)){setR('h-g-r','-');return}
+  const p=v.split('-').map(Number),dt=new Date(Date.UTC(p[0],p[1]-1,p[2],12)),h=hOf(dt);
+  if(!h.year){setR('h-g-r',t('hBad'),true);return}
+  setR('h-g-r',hLong(dt)+'\n'+h.day+'/'+h.month+'/'+h.year+' '+t('hAH'));
+}
+function calcHH(){
+  const d=num('h-d'),m=parseInt($('h-m').value,10),y=num('h-y');
+  if(isNaN(d)||isNaN(y)||y<1300||y>1600||d<1||d>30){setR('h-h-r',t('hBad'),true);return}
+  const dt=h2gDate(y,m,d);
+  if(!dt){setR('h-h-r',t('hBad'),true);return}
+  setR('h-h-r',gLong(dt)+'\n'+dt.getUTCDate()+'/'+(dt.getUTCMonth()+1)+'/'+dt.getUTCFullYear());
+}
+['h-g'].forEach(i=>$(i).addEventListener('input',calcHG));
+['h-d','h-m','h-y'].forEach(i=>$(i).addEventListener('input',calcHH));
+
+/* ---------- zakat ---------- */
+function calcZakat(){
+  const cash=num('z-cash')||0,gold=num('z-gold')||0,price=num('z-price'),inv=num('z-inv')||0,debt=num('z-debt')||0,msg=$('z-msg');
+  msg.classList.remove('err','ok');
+  if(!(price>0)){['z-net','z-nisab','z-due'].forEach(i=>$(i).textContent='-');msg.textContent=t('zNeedPrice');return}
+  const net=cash+gold*price+inv-debt,nisab=85*price,over=net>=nisab;
+  $('z-net').textContent=nf(net,2);$('z-nisab').textContent=nf(nisab,2);$('z-due').textContent=nf(over?net*0.025:0,2);
+  msg.textContent=over?t('zOver'):t('zUnder');msg.classList.add(over?'ok':'err');
+}
+['z-cash','z-gold','z-price','z-inv','z-debt'].forEach(i=>$(i).addEventListener('input',calcZakat));
+
+/* ---------- end of service ---------- */
+function calcEosb(){
+  const c=$('e-c').value,w=num('e-w'),y=num('e-y'),r=$('e-r').value;
+  $('e-note').textContent=t(c==='sa'?'eNoteSA':'eNoteAE');
+  if(!(w>0)||!(y>0)){$('e-amt').textContent='-';$('e-mon').textContent='-';return}
+  const amt=eosbCalc(c,w,y,r);
+  $('e-amt').textContent=nf(amt,2);$('e-mon').textContent=nf(amt/w,2);
+}
+['e-c','e-w','e-y','e-r'].forEach(i=>$(i).addEventListener('input',calcEosb));
+
+/* ---------- number to words ---------- */
+function calcNum(){
+  const raw=$('nw-in').value.replace(/[\u0660-\u0669]/g,c=>String(c.charCodeAt(0)-0x660)).replace(/[,\s\u066C]/g,'').replace(/\u066B/g,'.');
+  const m=/^(-?)(\d{1,15})(?:\.(\d{1,15}))?$/.exec(raw);
+  if(!m){setR('nw-en',raw?t('nwBad'):'-',!!raw);setR('nw-ar','-');return}
+  const ip=m[2].replace(/^0+(?=\d)/,''),neg=m[1]==='-';
+  setR('nw-en',numEn(ip,m[3],neg));setR('nw-ar',numAr(ip,m[3],neg));
+}
+$('nw-in').addEventListener('input',calcNum);
+$('nw-en-c').addEventListener('click',()=>copyText($('nw-en').textContent,$('nw-msg')));
+$('nw-ar-c').addEventListener('click',()=>copyText($('nw-ar').textContent,$('nw-msg')));
+
+/* ---------- diacritics ---------- */
+function calcTash(){
+  const src=$('x-in').value;let s=src;
+  if($('x-tash').checked)s=s.replace(/[\u064B-\u065F\u0670\u06D6-\u06DC\u06DF-\u06E4\u06E7\u06E8\u06EA-\u06ED]/g,'');
+  if($('x-tat').checked)s=s.replace(/\u0640/g,'');
+  if($('x-alef').checked)s=s.replace(/[\u0622\u0623\u0625]/g,'\u0627');
+  $('x-out').value=s;
+  const n=src.length-s.length;
+  $('x-msg').classList.remove('err');$('x-msg').textContent=n>0?nf(n,0)+' '+t('xRem'):'';
+}
+['x-in','x-tash','x-tat','x-alef'].forEach(i=>$(i).addEventListener('input',calcTash));
+$('x-copy').addEventListener('click',()=>copyText($('x-out').value,$('x-msg')));
+
+/* ---------- units ---------- */
+const U={
+  length:{m:1,mm:.001,cm:.01,km:1000,'in':.0254,ft:.3048,yd:.9144,mi:1609.344},
+  weight:{kg:1,g:.001,mg:1e-6,t:1000,oz:.028349523125,lb:.45359237},
+  volume:{L:1,ml:.001,'m\u00B3':1000,gal:3.785411784,qt:.946352946,cup:.2365882365,floz:.0295735295625},
+  speed:{'m/s':1,'km/h':1/3.6,mph:.44704,kn:.514444444},
+  area:{'m\u00B2':1,'cm\u00B2':1e-4,'km\u00B2':1e6,ha:1e4,'ft\u00B2':.09290304,ac:4046.8564224,'mi\u00B2':2589988.110336},
+  temp:{'\u00B0C':1,'\u00B0F':1,K:1}
+};
+const UDEF={length:['km','mi'],weight:['kg','lb'],volume:['L','gal'],speed:['km/h','mph'],area:['m\u00B2','ft\u00B2'],temp:['\u00B0C','\u00B0F']};
+const UCK={length:'uLength',weight:'uWeight',volume:'uVolume',speed:'uSpeed',area:'uArea',temp:'uTemp'};
+function fillUnitCats(){const s=$('u-cat'),cur=s.value||'length';s.textContent='';Object.keys(UCK).forEach(c=>{const o=el('option',null,t(UCK[c]));o.value=c;s.appendChild(o)});s.value=cur}
+function fillUnits(c){
+  ['u-from','u-to'].forEach(id=>{const s=$(id);s.textContent='';Object.keys(U[c]).forEach(k=>{const o=el('option',null,k);o.value=k;s.appendChild(o)})});
+  $('u-from').value=UDEF[c][0];$('u-to').value=UDEF[c][1];
+}
+function calcUnits(){
+  const c=$('u-cat').value,v=num('u-val'),a=$('u-from').value,b=$('u-to').value;
+  if(isNaN(v)||!U[c]||!(a in U[c])||!(b in U[c])){setR('u-r','-');return}
+  let out;
+  if(c==='temp'){const C=a==='\u00B0C'?v:a==='\u00B0F'?(v-32)*5/9:v-273.15;out=b==='\u00B0C'?C:b==='\u00B0F'?C*9/5+32:C+273.15}
+  else out=v*U[c][a]/U[c][b];
+  setR('u-r',nf(v,6)+' '+a+' = '+nf(out,6)+' '+b);
+}
+$('u-cat').addEventListener('input',()=>{fillUnits($('u-cat').value);calcUnits()});
+['u-val','u-from','u-to'].forEach(i=>$(i).addEventListener('input',calcUnits));
+$('u-swap').addEventListener('click',()=>{const a=$('u-from').value;$('u-from').value=$('u-to').value;$('u-to').value=a;calcUnits()});
+
+/* ---------- BMI ---------- */
+let bSys='m';
+function calcBmi(){
+  const sys=$('b-sys').value;
+  if(sys!==bSys){bSys=sys;$('b-h').value=sys==='m'?170:67;$('b-w').value=sys==='m'?70:154}
+  $('b-hl').textContent=t(sys==='m'?'bHcm':'bHin');$('b-wl').textContent=t(sys==='m'?'bWkg':'bWlb');
+  const h=num('b-h'),w=num('b-w');
+  if(!(h>0)||!(w>0)){['b-bmi','b-cat','b-range'].forEach(i=>$(i).textContent='-');return}
+  const m=sys==='m'?h/100:h*0.0254,kg=sys==='m'?w:w*0.45359237,bmi=kg/(m*m);
+  $('b-bmi').textContent=nf(bmi,1);
+  $('b-cat').textContent=t(bmi<18.5?'bUnder':bmi<25?'bNormal':bmi<30?'bOver':'bObese');
+  const lo=18.5*m*m,hi=24.9*m*m,f=sys==='m'?1:2.20462;
+  $('b-range').textContent=nf(lo*f,1)+' - '+nf(hi*f,1)+(sys==='m'?' kg':' lb');
+}
+['b-sys','b-h','b-w'].forEach(i=>$(i).addEventListener('input',calcBmi));
+
+/* ---------- case converter ---------- */
+let csMode='title';
+function runCase(){
+  $('cs-out').value=CASEFN[csMode]($('cs-in').value);
+  document.querySelectorAll('#cs-btns button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.case===csMode)));
+}
+$('cs-in').addEventListener('input',runCase);
+$('cs-btns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;csMode=b.dataset.case;runCase()});
+$('cs-copy').addEventListener('click',()=>copyText($('cs-out').value,$('cs-msg')));
+
+/* ---------- JSON ---------- */
+let jMode='fmt';
+function jsonRun(){
+  const s=$('j-in').value,st=$('j-msg');
+  st.classList.remove('err','ok');
+  if(!s.trim()){$('j-out').value='';st.textContent='';return}
+  try{
+    const v=JSON.parse(s);
+    $('j-out').value=jMode==='min'?JSON.stringify(v):JSON.stringify(v,null,2);
+    st.textContent=t('jOk');st.classList.add('ok');
+  }catch(e){$('j-out').value='';st.textContent=t('jBad')+' '+e.message;st.classList.add('err')}
+}
+$('j-in').addEventListener('input',jsonRun);
+$('j-fmt').addEventListener('click',()=>{jMode='fmt';jsonRun()});
+$('j-min').addEventListener('click',()=>{jMode='min';jsonRun()});
+$('j-copy').addEventListener('click',()=>copyText($('j-out').value,$('j-msg')));
+
+/* ---------- QR code ---------- */
+let qr=null;
+function calcQr(){
+  const box=$('q-box'),txt=$('q-in').value,msg=$('q-msg');
+  box.textContent='';qr=null;msg.textContent='';msg.classList.remove('err');
+  $('q-dl').disabled=true;
+  if(!txt.trim())return;
+  if(typeof QRCode==='undefined'){msg.textContent=t('qLib');msg.classList.add('err');return}
+  const sz=+$('q-size').value;
+  try{
+    qr=new QRCode(box,{text:unescape(encodeURIComponent(txt)),width:sz,height:sz,colorDark:'#000000',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+    $('q-dl').disabled=false;
+  }catch(e){box.textContent='';qr=null;msg.textContent=t('qLong');msg.classList.add('err')}
+}
+$('q-in').addEventListener('input',calcQr);
+$('q-size').addEventListener('input',calcQr);
+$('q-dl').addEventListener('click',()=>{
+  const cv=$('q-box').querySelector('canvas');if(!cv)return;
+  cv.toBlob(b=>{if(!b)return;const u=URL.createObjectURL(b);dl(u,'qr-code.png');setTimeout(()=>URL.revokeObjectURL(u),3000)});
+});
+
+/* ---------- filter and search ---------- */
+let fCat='all';
+function applyFilter(){
+  const q=$('find').value.trim().toLowerCase();
+  document.querySelectorAll('#nav a').forEach(a=>{
+    const okC=fCat==='all'||a.dataset.cat===fCat,okQ=!q||a.textContent.toLowerCase().indexOf(q)>-1;
+    a.hidden=!(okC&&okQ);
+  });
+}
+$('filters').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-f]');if(!b)return;
+  fCat=b.dataset.f;
+  document.querySelectorAll('#filters button[data-f]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  applyFilter();
+});
+$('find').addEventListener('input',applyFilter);
+
+/* ---------- language + routing ---------- */
+function applyLang(){
+  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(e=>{e.textContent=t(e.dataset.i18n)});
+  document.querySelectorAll('[data-ph]').forEach(e=>{e.placeholder=t(e.dataset.ph)});
+  $('langBtn').textContent=lang==='ar'?'English':'\u0627\u0644\u0639\u0631\u0628\u064A\u0629';
+  $('langBtn').setAttribute('lang',lang==='ar'?'en':'ar');
+  fillMonths();fillUnitCats();
+  if(wSample)$('w-in').value=t('wSample');
+  calcWords();calcPercent();calcAge();calcLoan();showStrength();renderCompress();renderPdfList();
+  kUpdate(false);calcHG();calcHH();calcZakat();calcEosb();calcNum();calcTash();calcUnits();calcBmi();runCase();jsonRun();
+  applyFilter();
+}
+$('langBtn').addEventListener('click',()=>{
+  const next=lang==='ar'?'en':'ar';
+  if(window.__ALT__){LS.set('wasila-lang',next);location.href=window.__ALT__;return}
+  lang=next;LS.set('wasila-lang',lang);applyLang();
+});
+
+const IDS=['calc','words','hijri','zakat','eosb','numwords','tashkeel','percent','age','loan','units','bmi','case','json','password','qr','compress','pdf'];
+function route(scroll){
+  const h=location.hash.slice(1),id=FIXED?window.__TOOL__:(IDS.indexOf(h)>-1?h:'calc');
+  IDS.forEach(i=>{
+    $('tool-'+i).hidden=i!==id;
+    const a=document.querySelector('[data-tool="'+i+'"]');
+    if(!a)return;
+    if(i===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  });
+  if(scroll&&!FIXED){const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;$('tool-'+id).scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
+}
+if(!FIXED)window.addEventListener('hashchange',()=>route(true));
+
+(function initDefaults(){
+  const d=new Date(),iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  $('h-g').value=iso;
+  fillMonths();
+  const h=hOf(new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),12)));
+  if(h.year){$('h-d').value=h.day;$('h-m').value=String(h.month);$('h-y').value=h.year}
+  fillUnitCats();fillUnits('length');
+})();
+applyLang();genPass();calcQr();route(false);
+})();
+</script>
+
+</body>
+</html>
