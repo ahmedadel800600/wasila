@@ -72,6 +72,12 @@ def abs_url(path):
 def alt_lang(l):
     return "en" if l == "ar" else "ar"
 
+def icon_links(depth):
+    pre = "../" * depth if depth else "./"
+    return ('<link rel="icon" href="%sfavicon.svg" type="image/svg+xml">\n'
+            '<link rel="icon" href="%sfavicon.ico" sizes="48x48">\n'
+            '<link rel="apple-touch-icon" href="%sapple-touch-icon.png">\n' % (pre, pre, pre))
+
 def head(lang, title, desc, canon_path, alt_path_en, alt_path_ar):
     h = ['<!doctype html>', '<html lang="%s" dir="%s">' % (lang, "rtl" if lang == "ar" else "ltr"), "<head>",
          '<meta charset="utf-8">',
@@ -87,7 +93,8 @@ def head(lang, title, desc, canon_path, alt_path_en, alt_path_ar):
          '<meta property="og:type" content="website">',
          '<meta property="og:url" content="%s">' % abs_url(canon_path),
          '<meta name="theme-color" content="#0B5FFF">']
-    return "\n".join(h) + "\n"
+    depth = len([x for x in canon_path.split("/") if x and not x.endswith(".html")])
+    return "\n".join(h) + "\n" + icon_links(depth)
 
 def rewrite_nav(navblock, lang, from_parts):
     ids = {t["id"]: t for t in TOOLS}
@@ -194,6 +201,7 @@ nf = head("en", "Page not found | Wasila", "This page doesn't exist.", "404.html
     '<link rel="alternate" hreflang="en" href="%s">' % abs_url(""), "").replace(
     '<link rel="alternate" hreflang="ar" href="%s">' % abs_url("ar/"), "").replace(
     '<link rel="alternate" hreflang="x-default" href="%s">' % abs_url(""), "")
+nf = nf.replace('href="./', 'href="%s/' % BASE)
 nf += head_assets + EXTRA_CSS + '<meta name="robots" content="noindex"></head>\n<body>\n'
 nf += ('<main class="wrap"><article class="seo" style="padding-block:60px"><h1>Page not found / الصفحة غير موجودة</h1>'
        '<p><a href="%s/">Wasila home</a> · <a href="%s/ar/">وسيلة الرئيسية</a></p></article></main>\n</body>\n</html>\n' % (BASE, BASE))
