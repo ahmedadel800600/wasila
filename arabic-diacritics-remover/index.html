@@ -130,6 +130,12 @@ textarea.mono{font:400 .95rem var(--mono)}
 #q-box{display:inline-block;background:#fff;padding:12px;border-radius:10px;max-width:100%;line-height:0;overflow:auto}
 #q-box:empty{display:none}
 #q-box canvas,#q-box img{max-width:100%;height:auto}
+.lim{display:grid;gap:4px;border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-width:0}
+.lim .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.9rem}
+.lim .top b{font-weight:500}
+.lim .top span{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--muted)}
+.lim.over .top span{color:var(--bad)}
+.lims{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
 footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--muted);font-size:.9rem}
 @media (max-width:520px){.item{grid-template-columns:48px minmax(0,1fr)}.item img{width:48px;height:48px}.item .acts{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -426,6 +432,90 @@ a.ghost{text-decoration:none;display:inline-block}
     <div class="btns"><button class="btn" id="q-dl" type="button" data-i18n="qDl"></button></div>
     <div class="status" id="q-msg" role="status"></div>
   </div></section>
+  <!-- NET SALARY (EGYPT) -->
+  <section class="panel" id="tool-net" hidden><div class="ruler"></div><div class="pbody">
+    <h2 data-i18n="nNet"></h2>
+    <div class="row">
+      <label class="field"><span data-i18n="netGross"></span><input id="n-g" type="number" min="0" step="any" inputmode="decimal" value="20000"></label>
+      <label class="field"><span data-i18n="netIns"></span><input id="n-i" type="number" min="0" step="any" inputmode="decimal" data-ph="netInsPh"></label>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="n-net">0</b><span data-i18n="netNet"></span></div>
+      <div class="stat"><b id="n-ins">0</b><span data-i18n="netInsOut"></span></div>
+      <div class="stat"><b id="n-tax">0</b><span data-i18n="netTax"></span></div>
+      <div class="stat"><b id="n-mar">0</b><span data-i18n="netMar"></span></div>
+    </div>
+    <div class="status err" id="n-high" role="status"></div>
+    <p class="lede" data-i18n="netNote"></p>
+  </div></section>
+
+  <!-- VAT -->
+  <section class="panel" id="tool-vat" hidden><div class="ruler"></div><div class="pbody">
+    <h2 data-i18n="nVat"></h2>
+    <div class="row">
+      <label class="field"><span data-i18n="vAmt"></span><input id="v-amt" type="number" min="0" step="any" inputmode="decimal" value="1000"></label>
+      <label class="field"><span data-i18n="vPre"></span><select id="v-pre"><option value="14" data-i18n="vEg"></option><option value="15" data-i18n="vSa"></option><option value="5" data-i18n="vAe"></option><option value="custom" data-i18n="vCustom"></option></select></label>
+      <label class="field"><span data-i18n="vRate"></span><input id="v-rate" type="number" min="0" step="any" inputmode="decimal" value="14"></label>
+      <label class="field"><span data-i18n="vMode"></span><select id="v-mode"><option value="add" data-i18n="vAdd"></option><option value="remove" data-i18n="vRem"></option></select></label>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="v-net">0</b><span data-i18n="vNet"></span></div>
+      <div class="stat"><b id="v-vat">0</b><span data-i18n="vVat"></span></div>
+      <div class="stat"><b id="v-gross">0</b><span data-i18n="vGross"></span></div>
+    </div>
+    <p class="lede" data-i18n="vNote"></p>
+  </div></section>
+
+  <!-- DAYS BETWEEN DATES -->
+  <section class="panel" id="tool-days" hidden><div class="ruler"></div><div class="pbody">
+    <h2 data-i18n="nDays"></h2>
+    <div class="row">
+      <label class="field"><span data-i18n="dStart"></span><input id="d-a" type="date"></label>
+      <label class="field"><span data-i18n="dEnd"></span><input id="d-b" type="date"></label>
+      <label class="field"><span data-i18n="dWk"></span><select id="d-wk"><option value="fs" data-i18n="dWkFS"></option><option value="ss" data-i18n="dWkSS"></option></select></label>
+    </div>
+    <div class="checks"><label><input id="d-inc" type="checkbox"><span data-i18n="dInc"></span></label></div>
+    <div class="stats">
+      <div class="stat"><b id="d-total">0</b><span data-i18n="dTotal"></span></div>
+      <div class="stat"><b id="d-ymd" style="font-size:1.05rem">0</b><span data-i18n="dYmd"></span></div>
+      <div class="stat"><b id="d-weeks">0</b><span data-i18n="dWeeks"></span></div>
+      <div class="stat"><b id="d-work">0</b><span data-i18n="dWork"></span></div>
+    </div>
+    <div class="status" id="d-msg" role="status"></div>
+  </div></section>
+
+  <!-- COMPOUND INTEREST -->
+  <section class="panel" id="tool-compound" hidden><div class="ruler"></div><div class="pbody">
+    <h2 data-i18n="nCompound"></h2>
+    <div class="row">
+      <label class="field"><span data-i18n="cpP"></span><input id="cp-p" type="number" min="0" step="any" inputmode="decimal" value="10000"></label>
+      <label class="field"><span data-i18n="cpC"></span><input id="cp-c" type="number" min="0" step="any" inputmode="decimal" value="500"></label>
+      <label class="field"><span data-i18n="cpR"></span><input id="cp-r" type="number" min="0" step="any" inputmode="decimal" value="8"></label>
+      <label class="field"><span data-i18n="cpY"></span><input id="cp-y" type="number" min="0" step="any" inputmode="decimal" value="10"></label>
+      <label class="field"><span data-i18n="cpN"></span><select id="cp-n"><option value="12" data-i18n="cpM"></option><option value="4" data-i18n="cpQ"></option><option value="1" data-i18n="cpA"></option></select></label>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="cp-fv">0</b><span data-i18n="cpFV"></span></div>
+      <div class="stat"><b id="cp-dep">0</b><span data-i18n="cpDep"></span></div>
+      <div class="stat"><b id="cp-gain">0</b><span data-i18n="cpGain"></span></div>
+    </div>
+    <p class="lede" data-i18n="cpNote"></p>
+  </div></section>
+
+  <!-- CHARACTER COUNTER -->
+  <section class="panel" id="tool-chars" hidden><div class="ruler"></div><div class="pbody">
+    <h2 data-i18n="nChars"></h2>
+    <label class="field"><span data-i18n="chIn"></span><textarea id="ch-in"></textarea></label>
+    <div class="stats">
+      <div class="stat"><b id="ch-chars">0</b><span data-i18n="chChars"></span></div>
+      <div class="stat"><b id="ch-nosp">0</b><span data-i18n="chNoSp"></span></div>
+      <div class="stat"><b id="ch-words">0</b><span data-i18n="chWords"></span></div>
+      <div class="stat"><b id="ch-lines">0</b><span data-i18n="chLines"></span></div>
+    </div>
+    <span class="lbl" data-i18n="chLimits"></span>
+    <div class="lims" id="ch-lim"></div>
+    <p class="lede" data-i18n="chNote"></p>
+  </div></section>
 
 <section class="seo"><h2>How to use it</h2><ol><li>Paste your Arabic text.</li><li>Choose what to remove.</li><li>Copy the cleaned text.</li></ol><h2>Frequently asked questions</h2><h3>What is tashkeel?</h3><p>The small marks above and below Arabic letters that show short vowels, such as fatha, damma and kasra.</p><h3>What is tatweel?</h3><p>The stretching line (ـ) used to lengthen words, for example in titles.</p><h3>What does normalize alef do?</h3><p>It changes alef with hamza or madda (أ إ آ) into a plain alef (ا), which helps with searching and matching.</p></section>
 <h2 class="sech">More free tools</h2>
@@ -444,14 +534,19 @@ a.ghost{text-decoration:none;display:inline-block}
     <a href="../hijri-date-converter/" data-tool="hijri" data-cat="ar"><b data-i18n="nHijri"></b><span data-i18n="dHijri"></span></a>
     <a href="../zakat-calculator/" data-tool="zakat" data-cat="ar"><b data-i18n="nZakat"></b><span data-i18n="dZakat"></span></a>
     <a href="../end-of-service-calculator/" data-tool="eosb" data-cat="ar"><b data-i18n="nEosb"></b><span data-i18n="dEosb"></span></a>
+    <a href="../egypt-net-salary-calculator/" data-tool="net" data-cat="ar"><b data-i18n="nNet"></b><span data-i18n="dNet"></span></a>
     <a href="../number-to-words/" data-tool="numwords" data-cat="ar"><b data-i18n="nNum"></b><span data-i18n="dNum"></span></a>
     <a href="../arabic-diacritics-remover/" data-tool="tashkeel" data-cat="ar"><b data-i18n="nTash"></b><span data-i18n="dTash"></span></a>
     <a href="../percentage-calculator/" data-tool="percent" data-cat="calc"><b data-i18n="nPercent"></b><span data-i18n="dPercent"></span></a>
     <a href="../age-calculator/" data-tool="age" data-cat="calc"><b data-i18n="nAge"></b><span data-i18n="dAge"></span></a>
     <a href="../loan-calculator/" data-tool="loan" data-cat="calc"><b data-i18n="nLoan"></b><span data-i18n="dLoan"></span></a>
+    <a href="../vat-calculator/" data-tool="vat" data-cat="calc"><b data-i18n="nVat"></b><span data-i18n="dVat"></span></a>
+    <a href="../days-between-dates/" data-tool="days" data-cat="calc"><b data-i18n="nDays"></b><span data-i18n="dDays"></span></a>
+    <a href="../compound-interest-calculator/" data-tool="compound" data-cat="calc"><b data-i18n="nCompound"></b><span data-i18n="dCompound"></span></a>
     <a href="../unit-converter/" data-tool="units" data-cat="calc"><b data-i18n="nUnits"></b><span data-i18n="dUnits"></span></a>
     <a href="../bmi-calculator/" data-tool="bmi" data-cat="calc"><b data-i18n="nBmi"></b><span data-i18n="dBmi"></span></a>
     <a href="../case-converter/" data-tool="case" data-cat="text"><b data-i18n="nCase"></b><span data-i18n="dCase"></span></a>
+    <a href="../character-counter/" data-tool="chars" data-cat="text"><b data-i18n="nChars"></b><span data-i18n="dChars"></span></a>
     <a href="../json-formatter/" data-tool="json" data-cat="text"><b data-i18n="nJson"></b><span data-i18n="dJson"></span></a>
     <a href="../password-generator/" data-tool="password" data-cat="files"><b data-i18n="nPass"></b><span data-i18n="dPass"></span></a>
     <a href="../qr-code-generator/" data-tool="qr" data-cat="files"><b data-i18n="nQr"></b><span data-i18n="dQr"></span></a>
@@ -491,6 +586,12 @@ uCat:"Type",uVal:"Value",uFrom:"From",uTo:"To",uSwap:"Swap",uLength:"Length",uWe
 bSys:"Units",bMetric:"Metric (cm, kg)",bImp:"Imperial (in, lb)",bHcm:"Height (cm)",bHin:"Height (in)",bWkg:"Weight (kg)",bWlb:"Weight (lb)",bBmi:"BMI",bCat:"Category",bRange:"Healthy weight range",bUnder:"Underweight",bNormal:"Normal",bOver:"Overweight",bObese:"Obese",bNote:"A screening number, not a diagnosis. Ask a doctor about your health.",
 jFormat:"Format",jMin:"Minify",jOk:"Valid JSON",jBad:"Invalid JSON:",
 qIn:"Text or link",qSize:"Size",qDl:"Download PNG",qLib:"The QR library didn't load. Reload the page.",qLong:"That text is too long for a QR code.",
+netGross:"Gross monthly salary (EGP)",netIns:"Insurable wage (optional)",netInsPh:"Same as gross",netNet:"Net monthly salary",netInsOut:"Employee insurance (11%)",netTax:"Monthly income tax",netMar:"Martyrs fund (0.05%)",netNote:"Uses the 2026 Egyptian rules: an insurable wage between 2,700 and 16,700 a month, 11% employee insurance, a 20,000 yearly personal exemption and tax brackets from 0% to 27.5%. It is an estimate for a private-sector employee. Allowances, overtime and company-specific deductions are not included.",netHigh:"Your yearly taxable income is above 600,000, where a special high-income rule applies. The real tax may be a little higher.",
+nNet:"Egypt net salary calculator",dNet:"Salary after tax and insurance",nVat:"VAT calculator",dVat:"Add or remove VAT",nDays:"Days between dates",dDays:"Difference and working days",nCompound:"Compound interest calculator",dCompound:"Savings growth over time",nChars:"Character counter",dChars:"Limits for X, Instagram, SMS",
+vAmt:"Amount",vPre:"Country",vRate:"VAT rate (%)",vMode:"What to do",vAdd:"Add VAT to the amount",vRem:"Remove VAT from the amount",vEg:"Egypt (14%)",vSa:"Saudi Arabia (15%)",vAe:"UAE (5%)",vCustom:"Other rate",vNet:"Amount before VAT",vVat:"VAT",vGross:"Amount with VAT",vNote:"Check the current rate with your tax authority, as rates can change.",
+dStart:"Start date",dEnd:"End date",dInc:"Count the end day too",dWk:"Weekend",dWkFS:"Friday and Saturday",dWkSS:"Saturday and Sunday",dTotal:"Total days",dYmd:"Years, months, days",dWeeks:"Weeks",dWork:"Working days",dNeed:"Pick both dates",dSwap:"The start date is after the end date, so the dates were swapped for the calculation.",uyY:"y",uyM:"m",uyD:"d",
+cpP:"Starting amount",cpC:"Monthly deposit",cpR:"Expected yearly return (%)",cpY:"Years",cpN:"Compounding",cpM:"Monthly",cpQ:"Every 3 months",cpA:"Yearly",cpFV:"Future value",cpDep:"Total you put in",cpGain:"Growth",cpNote:"Assumes you deposit at the end of each month and the return stays the same. Real returns vary and are not guaranteed. Fees and taxes are not included.",
+chIn:"Your text",chChars:"Characters",chNoSp:"Without spaces",chWords:"Words",chLines:"Lines",chLimits:"Platform limits",lX:"X post (free account)",lIg:"Instagram caption",lIgBio:"Instagram bio",lLi:"LinkedIn post",lTitle:"Page title (SEO)",lMeta:"Meta description (SEO)",lSms:"SMS",chSeg:"messages",chSmsAr:"Arabic or special characters: 70 per message",chSmsLat:"Latin text: 160 per message",chNote:"Platforms can change their limits and count emoji and links differently, so treat these as a guide.",chOver:"over by",chLeft:"left",
 foot:"Free, no sign-up. Everything runs on your device."},
 ar:{brand:"وسيلة",heroTitle:"أدوات مجانية تعمل داخل متصفحك",heroSub:"حاسبات وأدوات عربية ومحوّلات وأدوات ملفات. لا يتم رفع أي شيء، فتبقى نصوصك وملفاتك على جهازك.",
 nWords:"عدّاد الكلمات",dWords:"كلمات وأحرف ووقت القراءة",nPercent:"حاسبة النسبة المئوية",dPercent:"النسبة والتغيّر",nAge:"حاسبة العمر",dAge:"عمرك بالتفصيل وعيد ميلادك",nLoan:"حاسبة القرض",dLoan:"القسط الشهري والفائدة",nPass:"مولّد كلمات المرور",dPass:"كلمات مرور عشوائية وقوية",nComp:"ضاغط الصور",dComp:"تصغير حجم JPG وPNG وWebP",nPdf:"تحويل الصور إلى PDF",dPdf:"دمج الصور في ملف واحد",
@@ -515,6 +616,12 @@ uCat:"النوع",uVal:"القيمة",uFrom:"من",uTo:"إلى",uSwap:"عكس",u
 bSys:"الوحدات",bMetric:"متري (سم، كجم)",bImp:"إمبراطوري (بوصة، رطل)",bHcm:"الطول (سم)",bHin:"الطول (بوصة)",bWkg:"الوزن (كجم)",bWlb:"الوزن (رطل)",bBmi:"المؤشر",bCat:"التصنيف",bRange:"نطاق الوزن الصحي",bUnder:"نقص وزن",bNormal:"طبيعي",bOver:"زيادة وزن",bObese:"سمنة",bNote:"رقم استرشادي وليس تشخيصًا. استشر طبيبك بخصوص صحتك.",
 jFormat:"تنسيق",jMin:"ضغط",jOk:"JSON صحيح",jBad:"JSON غير صحيح:",
 qIn:"النص أو الرابط",qSize:"الحجم",qDl:"تنزيل PNG",qLib:"لم تُحمَّل مكتبة QR. أعد تحميل الصفحة.",qLong:"النص أطول من أن يتّسع في رمز QR.",
+netGross:"الراتب الشهري الإجمالي (جنيه)",netIns:"الأجر التأميني (اختياري)",netInsPh:"مثل الإجمالي",netNet:"صافي الراتب الشهري",netInsOut:"تأمينات الموظف (11%)",netTax:"ضريبة الدخل الشهرية",netMar:"صندوق الشهداء (0.05%)",netNote:"يعتمد على قواعد مصر لعام 2026: أجر تأميني بين 2,700 و16,700 شهريًا، وتأمينات 11% على الموظف، وإعفاء شخصي 20,000 سنويًا، وشرائح ضريبة من 0% إلى 27.5%. تقدير لموظف القطاع الخاص، ولا يشمل البدلات والإضافي وخصومات الشركة الخاصة.",netHigh:"دخلك الخاضع للضريبة سنويًا أعلى من 600,000، وتنطبق عليه قاعدة خاصة بالدخل المرتفع. قد تكون الضريبة الفعلية أعلى قليلًا.",
+nNet:"حاسبة صافي الراتب في مصر",dNet:"الراتب بعد الضريبة والتأمينات",nVat:"حاسبة ضريبة القيمة المضافة",dVat:"إضافة الضريبة أو استخراجها",nDays:"الفرق بين تاريخين",dDays:"عدد الأيام وأيام العمل",nCompound:"حاسبة الفائدة المركبة",dCompound:"نمو مدخراتك مع الوقت",nChars:"عدّاد الحروف",dChars:"حدود X وإنستغرام والرسائل",
+vAmt:"المبلغ",vPre:"الدولة",vRate:"نسبة الضريبة (%)",vMode:"المطلوب",vAdd:"إضافة الضريبة إلى المبلغ",vRem:"استخراج الضريبة من المبلغ",vEg:"مصر (14%)",vSa:"السعودية (15%)",vAe:"الإمارات (5%)",vCustom:"نسبة أخرى",vNet:"المبلغ قبل الضريبة",vVat:"قيمة الضريبة",vGross:"المبلغ بعد الضريبة",vNote:"تأكد من النسبة الحالية لدى الجهة الضريبية، فالنسب قد تتغير.",
+dStart:"تاريخ البداية",dEnd:"تاريخ النهاية",dInc:"احسب يوم النهاية أيضًا",dWk:"العطلة الأسبوعية",dWkFS:"الجمعة والسبت",dWkSS:"السبت والأحد",dTotal:"إجمالي الأيام",dYmd:"سنوات وأشهر وأيام",dWeeks:"الأسابيع",dWork:"أيام العمل",dNeed:"اختر التاريخين",dSwap:"تاريخ البداية بعد تاريخ النهاية، فتم تبديلهما في الحساب.",uyY:"سنة",uyM:"شهر",uyD:"يوم",
+cpP:"المبلغ الابتدائي",cpC:"الإيداع الشهري",cpR:"العائد السنوي المتوقع (%)",cpY:"عدد السنوات",cpN:"احتساب العائد",cpM:"شهريًا",cpQ:"كل 3 أشهر",cpA:"سنويًا",cpFV:"القيمة المستقبلية",cpDep:"إجمالي ما أودعته",cpGain:"النمو",cpNote:"يفترض أنك تودع في نهاية كل شهر وأن العائد ثابت. العوائد الفعلية تتفاوت وغير مضمونة، ولا تشمل الرسوم والضرائب.",
+chIn:"النص",chChars:"الأحرف",chNoSp:"بدون مسافات",chWords:"الكلمات",chLines:"الأسطر",chLimits:"حدود المنصات",lX:"منشور X (حساب مجاني)",lIg:"وصف منشور إنستغرام",lIgBio:"نبذة إنستغرام",lLi:"منشور لينكدإن",lTitle:"عنوان الصفحة (SEO)",lMeta:"وصف الصفحة (SEO)",lSms:"رسالة SMS",chSeg:"رسائل",chSmsAr:"عربي أو رموز خاصة: 70 حرفًا في الرسالة",chSmsLat:"لاتيني: 160 حرفًا في الرسالة",chNote:"قد تغيّر المنصات حدودها وتحسب الإيموجي والروابط بطرق مختلفة، فاعتبرها إرشادًا.",chOver:"زيادة",chLeft:"متبقي",
 foot:"مجاني وبدون تسجيل. كل شيء يعمل على جهازك."}
 };
 const $=id=>document.getElementById(id);
@@ -571,9 +678,7 @@ function calcAge(){
   const ty=now.getFullYear(),tm=now.getMonth(),td=now.getDate();
   const todayU=Date.UTC(ty,tm,td),birthU=Date.UTC(by,bm,bd);
   if(birthU>todayU){ids.forEach(i=>$(i).textContent='-');msg.textContent=t('aFuture');return}
-  let y=ty-by,m=tm-bm,d=td-bd;
-  if(d<0){m--;d+=new Date(ty,tm,0).getDate()}
-  if(m<0){y--;m+=12}
+  const dd=dateDiff({y:by,m:bm+1,d:bd},{y:ty,m:tm+1,d:td}),y=dd.y,m=dd.m,d=dd.d;
   let next=Date.UTC(ty,bm,bd);if(next<todayU)next=Date.UTC(ty+1,bm,bd);
   const left=Math.round((next-todayU)/86400000);
   $('a-y').textContent=nf(y,0);$('a-m').textContent=nf(m,0);$('a-d').textContent=nf(d,0);
@@ -837,6 +942,46 @@ const CASEFN={
   snake:s=>cwords(s.toLowerCase()).join('_'),
   kebab:s=>cwords(s.toLowerCase()).join('-')
 };
+
+const NET={minIns:2700,maxIns:16700,insRate:0.11,martyr:0.0005,exempt:20000,high:600000,
+  br:[[40000,0],[55000,0.10],[70000,0.15],[200000,0.20],[400000,0.225],[1200000,0.25],[Infinity,0.275]]};
+function taxAnnual(base){
+  if(!(base>0))return 0;
+  let tax=0,prev=0;
+  for(const b of NET.br){const lim=b[0],r=b[1];if(base>prev)tax+=(Math.min(base,lim)-prev)*r;prev=lim;if(base<=lim)break}
+  return tax;
+}
+function netSalary(gross,insWage){
+  let iw=insWage>0?insWage:gross;
+  iw=Math.min(Math.max(iw,NET.minIns),NET.maxIns,gross);
+  const ins=iw*NET.insRate,mar=gross*NET.martyr;
+  const base=(gross-ins)*12-NET.exempt,tax=taxAnnual(base)/12;
+  return {iw:iw,ins:ins,tax:tax,martyr:mar,net:gross-ins-tax-mar,base:base,high:base>NET.high};
+}
+function dateDiff(a,b){
+  const ua=Date.UTC(a.y,a.m-1,a.d),ub=Date.UTC(b.y,b.m-1,b.d),swapped=ua>ub;
+  const s=swapped?b:a,e=swapped?a:b;
+  const ue=Date.UTC(e.y,e.m-1,e.d);
+  const anchor=k=>{const t=new Date(Date.UTC(s.y,s.m-1+k,1)),yy=t.getUTCFullYear(),mm=t.getUTCMonth(),dim=new Date(Date.UTC(yy,mm+1,0)).getUTCDate();return Date.UTC(yy,mm,Math.min(s.d,dim))};
+  let months=(e.y-s.y)*12+(e.m-s.m);
+  if(anchor(months)>ue)months--;
+  const d=Math.round((ue-anchor(months))/864e5);
+  return {y:Math.floor(months/12),m:months%12,d:d,days:Math.round(Math.abs(ub-ua)/864e5),swapped:swapped};
+}
+function workDays(s,e,incEnd,wk){
+  let n=0;const t0=Date.UTC(s.y,s.m-1,s.d),t1=Date.UTC(e.y,e.m-1,e.d),last=incEnd?t1:t1-864e5;
+  for(let t=t0;t<=last;t+=864e5){const g=new Date(t).getUTCDay();const off=wk==='fs'?(g===5||g===6):(g===6||g===0);if(!off)n++}
+  return n;
+}
+function compoundFV(P,C,rate,years,n){
+  const months=Math.round(years*12),i=rate/100,m=i===0?0:Math.pow(1+i/n,n/12)-1,g=Math.pow(1+m,months);
+  const fv=P*g+(m===0?C*months:C*(g-1)/m),dep=P+C*months;
+  return {fv:fv,dep:dep,gain:fv-dep,months:months};
+}
+function smsInfo(s){
+  const len=Array.from(s).length,uni=/[^\x00-\x7F]/.test(s),single=uni?70:160,multi=uni?67:153;
+  return {len:len,uni:uni,segs:len===0?0:(len<=single?1:Math.ceil(len/multi))};
+}
 /*PURE-END*/
 
 /* ---------- shared bits for the new tools ---------- */
@@ -1045,6 +1190,81 @@ $('q-dl').addEventListener('click',()=>{
   cv.toBlob(b=>{if(!b)return;const u=URL.createObjectURL(b);dl(u,'qr-code.png');setTimeout(()=>URL.revokeObjectURL(u),3000)});
 });
 
+/* ---------- net salary ---------- */
+function calcNet(){
+  const g=num('n-g'),iw=num('n-i'),ids=['n-net','n-ins','n-tax','n-mar'];
+  $('n-high').textContent='';
+  if(!(g>0)){ids.forEach(i=>$(i).textContent='-');return}
+  const r=netSalary(g,iw);
+  $('n-net').textContent=nf(r.net,2);$('n-ins').textContent=nf(r.ins,2);
+  $('n-tax').textContent=nf(r.tax,2);$('n-mar').textContent=nf(r.martyr,2);
+  if(r.high)$('n-high').textContent=t('netHigh');
+}
+['n-g','n-i'].forEach(i=>$(i).addEventListener('input',calcNet));
+
+/* ---------- VAT ---------- */
+function calcVat(){
+  const a=num('v-amt'),r=num('v-rate'),ids=['v-net','v-vat','v-gross'];
+  if(isNaN(a)||isNaN(r)||r<0||a<0){ids.forEach(i=>$(i).textContent='-');return}
+  let net,vat,gross;
+  if($('v-mode').value==='add'){net=a;vat=a*r/100;gross=net+vat}
+  else{gross=a;net=a/(1+r/100);vat=gross-net}
+  $('v-net').textContent=nf(net,2);$('v-vat').textContent=nf(vat,2);$('v-gross').textContent=nf(gross,2);
+}
+$('v-pre').addEventListener('input',()=>{const v=$('v-pre').value;if(v!=='custom')$('v-rate').value=v;calcVat()});
+$('v-rate').addEventListener('input',()=>{const v=$('v-rate').value;$('v-pre').value=(v==='14'||v==='15'||v==='5')?v:'custom';calcVat()});
+['v-amt','v-mode'].forEach(i=>$(i).addEventListener('input',calcVat));
+
+/* ---------- days between dates ---------- */
+function parseD(id){const v=$(id).value;if(!/^\d{4}-\d{2}-\d{2}$/.test(v))return null;const p=v.split('-').map(Number);return {y:p[0],m:p[1],d:p[2]}}
+function calcDays(){
+  const a=parseD('d-a'),b=parseD('d-b'),msg=$('d-msg'),ids=['d-total','d-ymd','d-weeks','d-work'];
+  if(!a||!b){ids.forEach(i=>$(i).textContent='-');msg.textContent=t('dNeed');return}
+  const r=dateDiff(a,b),inc=$('d-inc').checked?1:0,total=r.days+inc;
+  $('d-total').textContent=nf(total,0);
+  $('d-ymd').textContent=r.y+' '+t('uyY')+' '+r.m+' '+t('uyM')+' '+r.d+' '+t('uyD');
+  $('d-weeks').textContent=nf(total/7,1);
+  const s=r.swapped?b:a,e=r.swapped?a:b;
+  $('d-work').textContent=nf(workDays(s,e,!!inc,$('d-wk').value),0);
+  msg.textContent=r.swapped?t('dSwap'):'';
+}
+['d-a','d-b','d-inc','d-wk'].forEach(i=>$(i).addEventListener('input',calcDays));
+
+/* ---------- compound interest ---------- */
+function calcComp(){
+  const P=num('cp-p')||0,C=num('cp-c')||0,r=num('cp-r'),y=num('cp-y'),ids=['cp-fv','cp-dep','cp-gain'];
+  if(isNaN(r)||r<0||!(y>0)||P<0||C<0||(P===0&&C===0)){ids.forEach(i=>$(i).textContent='-');return}
+  const o=compoundFV(P,C,r,y,+$('cp-n').value);
+  $('cp-fv').textContent=nf(o.fv,2);$('cp-dep').textContent=nf(o.dep,2);$('cp-gain').textContent=nf(o.gain,2);
+}
+['cp-p','cp-c','cp-r','cp-y','cp-n'].forEach(i=>$(i).addEventListener('input',calcComp));
+
+/* ---------- character counter ---------- */
+const LIMS=[['lX',280],['lIg',2200],['lIgBio',150],['lLi',3000],['lTitle',60],['lMeta',160]];
+function limRow(name,right,pct,over){
+  const row=el('div','lim'+(over?' over':'')),top=el('div','top');
+  top.appendChild(el('b',null,name));top.appendChild(el('span',null,right));row.appendChild(top);
+  const m=el('div','meter'),i=el('i');i.style.width=Math.min(100,pct)+'%';
+  i.style.background=over?'var(--bad)':pct>90?'var(--warn)':'var(--good)';m.appendChild(i);row.appendChild(m);
+  return row;
+}
+function calcChars(){
+  const s=$('ch-in').value,len=Array.from(s).length;
+  $('ch-chars').textContent=nf(len,0);
+  $('ch-nosp').textContent=nf(Array.from(s.replace(/\s/g,'')).length,0);
+  $('ch-words').textContent=nf((s.match(/\S+/g)||[]).length,0);
+  $('ch-lines').textContent=nf(s?s.split(/\r?\n/).length:0,0);
+  const box=$('ch-lim');box.textContent='';
+  LIMS.forEach(l=>{
+    const left=l[1]-len,over=left<0;
+    box.appendChild(limRow(t(l[0]),nf(len,0)+' / '+nf(l[1],0)+'  ('+nf(Math.abs(left),0)+' '+t(over?'chOver':'chLeft')+')',len/l[1]*100,over));
+  });
+  const sm=smsInfo(s);
+  box.appendChild(limRow(t('lSms'),nf(sm.len,0)+'  ('+nf(sm.segs,0)+' '+t('chSeg')+')',sm.segs?Math.min(100,sm.len/(sm.uni?70:160)*100):0,false));
+  const hint=el('div','lede',t(sm.uni?'chSmsAr':'chSmsLat'));hint.style.fontSize='.85rem';box.appendChild(hint);
+}
+$('ch-in').addEventListener('input',calcChars);
+
 /* ---------- filter and search ---------- */
 let fCat='all';
 function applyFilter(){
@@ -1072,7 +1292,7 @@ function applyLang(){
   fillMonths();fillUnitCats();
   if(wSample)$('w-in').value=t('wSample');
   calcWords();calcPercent();calcAge();calcLoan();showStrength();renderCompress();renderPdfList();
-  kUpdate(false);calcHG();calcHH();calcZakat();calcEosb();calcNum();calcTash();calcUnits();calcBmi();runCase();jsonRun();
+  kUpdate(false);calcHG();calcHH();calcZakat();calcEosb();calcNum();calcTash();calcUnits();calcBmi();runCase();jsonRun();calcNet();calcVat();calcDays();calcComp();calcChars();
   applyFilter();
 }
 $('langBtn').addEventListener('click',()=>{
@@ -1081,7 +1301,7 @@ $('langBtn').addEventListener('click',()=>{
   lang=next;LS.set('wasila-lang',lang);applyLang();
 });
 
-const IDS=['calc','words','hijri','zakat','eosb','numwords','tashkeel','percent','age','loan','units','bmi','case','json','password','qr','compress','pdf'];
+const IDS=['calc','words','hijri','zakat','eosb','numwords','tashkeel','percent','age','loan','units','bmi','case','json','password','qr','compress','pdf','net','vat','days','compound','chars'];
 function route(scroll){
   const h=location.hash.slice(1),id=FIXED?window.__TOOL__:(IDS.indexOf(h)>-1?h:'calc');
   IDS.forEach(i=>{
@@ -1100,6 +1320,9 @@ if(!FIXED)window.addEventListener('hashchange',()=>route(true));
   fillMonths();
   const h=hOf(new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),12)));
   if(h.year){$('h-d').value=h.day;$('h-m').value=String(h.month);$('h-y').value=h.year}
+  const d2=new Date(d.getTime()+30*864e5);
+  $('d-a').value=iso;
+  $('d-b').value=d2.getFullYear()+'-'+String(d2.getMonth()+1).padStart(2,'0')+'-'+String(d2.getDate()).padStart(2,'0');
   fillUnitCats();fillUnits('length');
 })();
 applyLang();genPass();calcQr();route(false);

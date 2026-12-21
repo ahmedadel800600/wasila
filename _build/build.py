@@ -137,7 +137,8 @@ def app_page(lang, tool):
         hero = '<section class="hero tool"><h1>%s</h1><p>%s</p></section>' % (E(c["h1"]), E(c["lead"]))
         steps = "".join("<li>%s</li>" % E(s) for s in c["steps"])
         faqs = "".join("<h3>%s</h3><p>%s</p>" % (E(q), E(a)) for q, a in c["faq"])
-        seo = ('<section class="seo"><h2>%s</h2><ol>%s</ol><h2>%s</h2>%s</section>' % (E(u["how"]), steps, E(u["faq"]), faqs))
+        art = "".join("<h2>%s</h2><p>%s</p>" % (E(h), E(p)) for h, p in c.get("article", []))
+        seo = ('<section class="seo"><h2>%s</h2><ol>%s</ol>%s<h2>%s</h2>%s</section>' % (E(u["how"]), steps, art, E(u["faq"]), faqs))
         main = hero + "\n" + PANELS + "\n" + seo + '\n<h2 class="sech">%s</h2>\n' % E(u["more"]) + nav
     else:
         main = HERO + "\n" + nav + "\n" + PANELS
