@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ahmedadel800600.github.io/wasila/sitemap.xml
+Sitemap: https://wasila.online/sitemap.xml
