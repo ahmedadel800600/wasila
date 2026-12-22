@@ -13,6 +13,7 @@ from content import TOOLS, HOME, UI, PAGES
 
 BASE = os.environ.get("BASE", "https://ahmedadel800600.github.io/wasila").rstrip("/")
 CONTACT = os.environ.get("CONTACT_EMAIL", "").strip()
+ADSENSE = os.environ.get("ADSENSE_CLIENT", "").strip()  # e.g. ca-pub-1234567890123456
 TODAY = datetime.date.today().isoformat()
 
 tpl = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
@@ -94,7 +95,11 @@ def head(lang, title, desc, canon_path, alt_path_en, alt_path_ar):
          '<meta property="og:url" content="%s">' % abs_url(canon_path),
          '<meta name="theme-color" content="#0B5FFF">']
     depth = len([x for x in canon_path.split("/") if x and not x.endswith(".html")])
-    return "\n".join(h) + "\n" + icon_links(depth)
+    ads = ""
+    if ADSENSE and not canon_path.endswith(".html"):
+        ads = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=%s" '
+               'crossorigin="anonymous"></script>\n' % E(ADSENSE))
+    return "\n".join(h) + "\n" + icon_links(depth) + ads
 
 def rewrite_nav(navblock, lang, from_parts):
     ids = {t["id"]: t for t in TOOLS}
@@ -105,7 +110,7 @@ def rewrite_nav(navblock, lang, from_parts):
 
 def footer(lang, from_parts):
     u = UI[lang]
-    links = [(u["privacy"], path_of(lang, page="privacy")), (u["about"], path_of(lang, page="about"))]
+    links = [(u["privacy"], path_of(lang, page="privacy")), (u["about"], path_of(lang, page="about")), (u["disclaimer"], path_of(lang, page="disclaimer"))]
     if CONTACT:
         links.append((u["contact"], path_of(lang, page="contact")))
     a = "".join('<a href="%s">%s</a>' % (rel(from_parts, p), E(n)) for n, p in links)
@@ -141,7 +146,8 @@ def app_page(lang, tool):
         seo = ('<section class="seo"><h2>%s</h2><ol>%s</ol>%s<h2>%s</h2>%s</section>' % (E(u["how"]), steps, art, E(u["faq"]), faqs))
         main = hero + "\n" + PANELS + "\n" + seo + '\n<h2 class="sech">%s</h2>\n' % E(u["more"]) + nav
     else:
-        main = HERO + "\n" + nav + "\n" + PANELS
+        htxt = "".join("<h2>%s</h2><p>%s</p>" % (E(h), E(p)) for h, p in HOME[lang].get("text", []))
+        main = HERO + "\n" + nav + "\n" + PANELS + ('\n<section class="seo" style="padding-top:8px">%s</section>' % htxt if htxt else "")
     post = POST.replace('<footer><div class="wrap" data-i18n="foot"></div></footer>', footer(lang, fp))
     cfg = "<script>window.__LANG__=%s;window.__TOOL__=%s;window.__ALT__=%s;</script>\n" % (
         json.dumps(lang), json.dumps(tool["id"] if tool else ""), json.dumps(rel(fp, path_of(alt_lang(lang), tool))))
@@ -181,7 +187,7 @@ for lang in ("en", "ar"):
     p, h = app_page(lang, None); write(p, h); pages.append(p)
     for t in TOOLS:
         p, h = app_page(lang, t); write(p, h); pages.append(p)
-    for pg in ("privacy", "about") + (("contact",) if CONTACT else ()):
+    for pg in ("privacy", "about", "disclaimer") + (("contact",) if CONTACT else ()):
         p, h = static_page(lang, pg); write(p, h); pages.append(p)
 
 # sitemap
@@ -196,6 +202,11 @@ sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.si
            'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(urls) + "\n</urlset>\n")
 open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(sitemap)
 open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8").write("User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % BASE)
+
+# ads.txt (only once an AdSense publisher id is known)
+if ADSENSE:
+    pub = ADSENSE.replace("ca-", "", 1)
+    open(os.path.join(OUT, "ads.txt"), "w", encoding="utf-8").write("google.com, %s, DIRECT, f08c47fec0942fa0\n" % pub)
 
 # 404
 nf = head("en", "Page not found | Wasila", "This page doesn't exist.", "404.html", "", "ar/").replace(

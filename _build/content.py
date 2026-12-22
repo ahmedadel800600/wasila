@@ -609,3 +609,97 @@ T("chars", "character-counter",
 
 HOME["en"]["desc"] = HOME["en"]["desc"].replace("18 free", "23 free")
 HOME["ar"]["desc"] = HOME["ar"]["desc"].replace("18 أداة", "23 أداة")
+
+
+# ---------------------------------------------------------------
+# Articles for the first 18 tools, a disclaimer page, home text
+# ---------------------------------------------------------------
+ARTICLES = {
+ "calc": {
+  "en": [("What you can calculate", "Everyday arithmetic, percentages, powers and square roots, plus sine, cosine, tangent and logarithms. Expressions are read in the usual order, so 2 + 3 × 4 gives 14. Use brackets to change the order, and the Ans key to reuse the last result.")],
+  "ar": [("ماذا تستطيع أن تحسب", "العمليات اليومية والنسب المئوية والأسس والجذور، إضافة إلى الجيب وجيب التمام والظل واللوغاريتمات. تُقرأ المعادلة بالترتيب المعتاد، فـ 2 + 3 × 4 تساوي 14. استخدم الأقواس لتغيير الترتيب، وزر Ans لإعادة استخدام آخر نتيجة.")]},
+ "words": {
+  "en": [("When a word count matters", "Essays, articles, captions and applications often come with a word limit. Counting as you write lets you trim before you submit. Reading time is a handy check for blog posts and speeches, where about 200 words a minute is a common reading pace. Speaking aloud is usually slower than reading silently.")],
+  "ar": [("متى يهم عدد الكلمات", "كثيرًا ما تأتي المقالات والتعليقات وطلبات التقديم بحد أقصى للكلمات. والعدّ أثناء الكتابة يتيح لك الاختصار قبل التسليم. ووقت القراءة مفيد لمقالات المدونات والخطب، إذ يُعد نحو 200 كلمة في الدقيقة وتيرة قراءة شائعة، والكلام بصوت مسموع عادة أبطأ من القراءة الصامتة.")]},
+ "hijri": {
+  "en": [("Two calendars, one date", "The Hijri calendar is lunar, with 12 months of 29 or 30 days, so a Hijri year is about 11 days shorter than a Gregorian year. That is why Ramadan and the other months move earlier through the seasons each year. The Umm al-Qura calendar is calculated in advance, which makes it useful for planning, while in many countries the start of a month still depends on moon sighting.")],
+  "ar": [("تقويمان وتاريخ واحد", "التقويم الهجري قمري، وشهوره 12 شهرًا من 29 أو 30 يومًا، فالسنة الهجرية أقصر من الميلادية بنحو 11 يومًا. ولذلك يتقدم رمضان وبقية الشهور في الفصول عامًا بعد عام. وتقويم أم القرى محسوب مسبقًا فيفيد في التخطيط، بينما يعتمد بدء الشهر في دول كثيرة على رؤية الهلال.")]},
+ "zakat": {
+  "en": [("How zakat on savings works", "Zakat is due once your wealth stays above the nisab for a full lunar year. Cash, gold and silver you own, investments and goods held for trade count towards it, and debts you must pay soon are deducted. The usual rate is 2.5% of what remains. Gold prices change daily, so enter the current price per gram when you calculate. This tool helps with the arithmetic. For questions about specific assets, ask a scholar you trust.")],
+  "ar": [("كيف تُحسب زكاة المدخرات", "تجب الزكاة إذا بلغ مالك النصاب ومرّ عليه عام هجري كامل. ويدخل في الحساب النقد والذهب والفضة التي تملكها والاستثمارات وبضائع التجارة، وتُخصم الديون التي حان سدادها. والنسبة المعتادة 2.5% مما تبقى. وسعر الذهب يتغير يوميًا، فأدخل سعر الجرام الحالي عند الحساب. وهذه الأداة تساعد في الحساب فقط، وللمسائل الخاصة بأصول معينة اسأل من تثق به من أهل العلم.")]},
+ "eosb": {
+  "en": [("What end of service pay is", "End of service pay is a lump sum an employer pays when a job ends, based on the last wage and the years worked. The rules differ by country and by how the job ended, and resignation often pays less than an employer ending the contract. The calculator follows the standard formulas for Saudi Arabia and the UAE and gives an estimate. Your contract and the current labour law decide the final amount, so check them or ask HR.")],
+  "ar": [("ما هي مكافأة نهاية الخدمة", "مكافأة نهاية الخدمة مبلغ مقطوع يدفعه صاحب العمل عند انتهاء العمل، ويُحسب من آخر أجر وسنوات الخدمة. وتختلف القواعد بين الدول وبحسب سبب انتهاء العمل، وغالبًا تكون المكافأة في الاستقالة أقل من إنهاء صاحب العمل للعقد. وتتبع الحاسبة المعادلات المعتادة للسعودية والإمارات وتعطي تقديرًا. والعقد ونظام العمل الحالي هما اللذان يحددان المبلغ النهائي، فراجعهما أو اسأل قسم الموارد البشرية.")]},
+ "numwords": {
+  "en": [("Why write numbers in words", "Cheques, invoices and contracts often ask for the amount in words as well as figures, because words are harder to alter by mistake or on purpose. The tool writes the whole part in words and reads decimals digit by digit. Always read the result against your figure before you sign or send.")],
+  "ar": [("لماذا تُكتب الأرقام بالحروف", "كثيرًا ما تطلب الشيكات والفواتير والعقود المبلغ بالحروف إلى جانب الأرقام، لأن الكلمات أصعب في التعديل خطأً أو عمدًا. تكتب الأداة الجزء الصحيح بالكلمات وتقرأ الكسر العشري رقمًا رقمًا. وراجع النتيجة دائمًا على رقمك قبل التوقيع أو الإرسال.")]},
+ "tashkeel": {
+  "en": [("Why remove diacritics", "Text with tashkeel can be hard to search, compare or sort, because the same word looks different with and without the marks. Removing them gives plain text that matches more reliably in search boxes, databases and spreadsheets. Tatweel, the stretching line, is often removed for the same reason.")],
+  "ar": [("لماذا نحذف التشكيل", "النص المشكول قد يصعب البحث فيه ومقارنته وترتيبه، لأن الكلمة نفسها تبدو مختلفة بوجود الحركات وبدونها. وحذفها يعطي نصًا مجردًا يتطابق بصورة أوثق في مربعات البحث وقواعد البيانات والجداول. ويُحذف التطويل لنفس السبب غالبًا.")]},
+ "percent": {
+  "en": [("Three questions, three formulas", "To find a share of a number, multiply by the percent and divide by 100. To find what percent one number is of another, divide the first by the second and multiply by 100. To find change, divide the difference by the starting value. For example, a price that goes from 80 to 100 has risen by 25%, not 20%, because the change is measured against the starting value of 80.")],
+  "ar": [("ثلاثة أسئلة وثلاث معادلات", "لتحسب جزءًا من رقم اضرب في النسبة واقسم على 100. ولتعرف كم نسبة رقم من آخر اقسم الأول على الثاني واضرب في 100. ولتعرف التغيّر اقسم الفرق على القيمة الأولى. فالسعر الذي ينتقل من 80 إلى 100 يرتفع بنسبة 25% وليس 20%، لأن التغيّر يُقاس على القيمة الأولى وهي 80.")]},
+ "age": {
+  "en": [("How age is counted", "Age is counted in whole years from the date of birth, then the months and days since the last birthday. This tool also shows the total days lived and the days left until your next birthday. People born on 29 February usually mark their birthday on 28 February or 1 March in years that are not leap years.")],
+  "ar": [("كيف يُحسب العمر", "يُحسب العمر بالسنوات الكاملة من تاريخ الميلاد، ثم الأشهر والأيام منذ آخر عيد ميلاد. وتعرض الأداة أيضًا إجمالي الأيام التي عشتها والأيام المتبقية لعيد ميلادك القادم. ومن وُلد في 29 فبراير يحتفل عادة في 28 فبراير أو 1 مارس في السنوات غير الكبيسة.")]},
+ "loan": {
+  "en": [("How a fixed-rate loan works", "Each monthly payment covers the interest for the month and part of the amount you borrowed. At the start most of the payment is interest, and over time more of it pays down the loan. A longer term lowers the monthly payment but raises the total interest, which is why the tool shows the total paid and the total interest as well as the monthly figure.")],
+  "ar": [("كيف يعمل القرض بفائدة ثابتة", "يغطي كل قسط شهري فائدة الشهر وجزءًا من المبلغ الذي اقترضته. في البداية يكون معظم القسط فائدة، ومع الوقت يذهب جزء أكبر منه لسداد أصل القرض. والمدة الأطول تخفض القسط الشهري لكنها ترفع إجمالي الفائدة، ولهذا تعرض الأداة إجمالي المدفوع وإجمالي الفائدة إلى جانب القسط الشهري.")]},
+ "units": {
+  "en": [("Metric and imperial", "Most of the world uses metric units such as metres, kilograms and litres, while the United States uses imperial units such as feet, pounds and gallons. Cooking, travel and online shopping often mix the two. A few handy anchors: one inch is 2.54 centimetres, one kilogram is about 2.2 pounds, and one mile is about 1.6 kilometres.")],
+  "ar": [("المتري والإمبراطوري", "يستخدم معظم العالم الوحدات المترية مثل المتر والكيلوجرام واللتر، بينما تستخدم الولايات المتحدة الوحدات الإمبراطورية مثل القدم والرطل والجالون. ويختلط النظامان كثيرًا في الطبخ والسفر والتسوق عبر الإنترنت. وبعض التقديرات المفيدة: البوصة 2.54 سنتيمتر، والكيلوجرام نحو 2.2 رطل، والميل نحو 1.6 كيلومتر.")]},
+ "bmi": {
+  "en": [("What BMI tells you", "Body mass index is your weight in kilograms divided by your height in metres, squared. It is a quick screening number that groups adults into underweight, normal, overweight and obese ranges. It does not separate muscle from fat or show where weight is carried, so a high or low result is a reason to talk to a doctor, not a diagnosis.")],
+  "ar": [("ماذا يخبرك مؤشر كتلة الجسم", "مؤشر كتلة الجسم هو وزنك بالكيلوجرام مقسومًا على مربع طولك بالمتر. هو رقم فحص سريع يصنّف البالغين إلى نقص وزن وطبيعي وزيادة وزن وسمنة. ولا يفرّق بين العضلات والدهون ولا يبيّن توزيع الوزن، فالنتيجة المرتفعة أو المنخفضة سبب لاستشارة الطبيب وليست تشخيصًا.")]},
+ "case": {
+  "en": [("Where each style is used", "Title Case suits headings, and sentence case suits normal text. camelCase is common for variable names in programming, snake_case in Python and databases, and kebab-case in web addresses and file names. Converting in one click saves retyping and avoids typos.")],
+  "ar": [("أين يُستخدم كل نمط", "نمط العنوان يناسب العناوين، ونمط الجملة يناسب النص العادي. وcamelCase شائع لأسماء المتغيرات في البرمجة، وsnake_case في بايثون وقواعد البيانات، وkebab-case في عناوين المواقع وأسماء الملفات. والتحويل بضغطة واحدة يوفّر إعادة الكتابة ويتجنب الأخطاء.")]},
+ "json": {
+  "en": [("What JSON is", "JSON is a plain text format for sharing data between apps and websites. It is built from objects in curly braces, arrays in square brackets, and values such as text, numbers, true, false and null. Keys and text must use double quotes, and no comma may follow the last item. Most errors come from those two rules, and the validator points to where the problem is.")],
+  "ar": [("ما هو JSON", "JSON صيغة نصية بسيطة لتبادل البيانات بين التطبيقات والمواقع. تتكون من كائنات بين أقواس معقوفة ومصفوفات بين أقواس مربعة وقيم مثل النصوص والأرقام وtrue وfalse وnull. ويجب أن تكون المفاتيح والنصوص بين علامتي اقتباس مزدوجتين، ولا تُوضع فاصلة بعد آخر عنصر. ومعظم الأخطاء تأتي من هذين الشرطين، وتشير الأداة إلى موضع المشكلة.")]},
+ "password": {
+  "en": [("What makes a password strong", "Length matters most. Each extra character multiplies the number of possible passwords, so a long random password is far harder to guess than a short clever one. Use a different password for every account and keep them in a password manager. Where the site offers it, turn on two-step verification as well.")],
+  "ar": [("ما الذي يجعل كلمة المرور قوية", "الطول هو الأهم. فكل حرف إضافي يضاعف عدد الاحتمالات، فكلمة المرور الطويلة العشوائية أصعب تخمينًا بكثير من قصيرة ذكية. استخدم كلمة مختلفة لكل حساب واحفظها في مدير كلمات المرور، وفعّل التحقق بخطوتين حيث يتوفر.")]},
+ "qr": {
+  "en": [("What a QR code holds", "A QR code is a square pattern that stores text, most often a web address. A phone camera reads it and opens the link. Because this tool puts your text straight into the code, nothing depends on a service that could shut down. Test every code with a phone before you print it, and keep good contrast between the dark squares and the light background.")],
+  "ar": [("ماذا يحمل رمز QR", "رمز QR نمط مربع يخزّن نصًا، وأكثر ما يخزّن عنوان موقع. تقرؤه كاميرا الهاتف وتفتح الرابط. ولأن الأداة تضع نصك مباشرة داخل الرمز، فلا يعتمد على خدمة قد تتوقف. جرّب كل رمز بهاتفك قبل الطباعة، واحرص على تباين جيد بين المربعات الداكنة والخلفية الفاتحة.")]},
+ "compress": {
+  "en": [("Smaller images, same picture", "Large photos slow down websites and fill up mail attachments. Compressing reduces the file size by storing the picture with a little less detail, which is usually hard to see at a sensible quality setting. Reducing the maximum width helps even more, because a photo wider than the screen it appears on only adds weight.")],
+  "ar": [("صور أصغر بنفس المشهد", "الصور الكبيرة تبطّئ المواقع وتملأ مرفقات البريد. والضغط يصغّر حجم الملف بحفظ الصورة بتفاصيل أقل قليلًا، وغالبًا لا يظهر الفرق عند جودة معقولة. وتقليل أقصى عرض يفيد أكثر، لأن صورة أعرض من الشاشة التي تظهر عليها لا تضيف إلا وزنًا.")]},
+ "pdf": {
+  "en": [("Photos to a single PDF", "Many offices and websites ask for documents as one PDF file rather than several pictures. This is handy for scans of a contract or a set of receipts. Put the pages in order, choose A4 for most printing or Letter for US paper, and keep a small margin so nothing is cut off when it is printed.")],
+  "ar": [("صور في ملف PDF واحد", "كثير من المكاتب والمواقع تطلب المستندات في ملف PDF واحد بدل عدة صور. وهذا مفيد لصور عقد أو مجموعة فواتير. رتّب الصفحات، واختر A4 لمعظم الطباعة أو Letter للورق الأمريكي، واترك هامشًا صغيرًا حتى لا يُقص شيء عند الطباعة.")]},
+}
+for _t in TOOLS:
+    for _lang in ("en", "ar"):
+        if _t["id"] in ARTICLES and "article" not in _t[_lang]:
+            _t[_lang]["article"] = ARTICLES[_t["id"]][_lang]
+
+UI["en"]["disclaimer"] = "Disclaimer"
+UI["ar"]["disclaimer"] = "إخلاء المسؤولية"
+
+PAGES["disclaimer"] = {
+  "en": {"title": "Disclaimer | Wasila", "desc": "Wasila's tools give information and estimates, not professional advice.", "h1": "Disclaimer",
+         "body": [("p", "The tools and articles on Wasila are for general information and estimates. They are not religious, legal, financial, tax or medical advice."),
+                  ("h2", "Estimates can be wrong"),
+                  ("p", "Calculators such as zakat, end of service, net salary, loans and BMI use simplified rules. Real results depend on your contract, local law, your bank and your circumstances, and rules change over time. Check important results yourself and ask a qualified person before you decide."),
+                  ("h2", "Use at your own responsibility"),
+                  ("p", "We work to keep the tools accurate, but we cannot promise they are free of errors. You are responsible for how you use the results."),
+                  ("h2", "Third-party content"),
+                  ("p", "Ads on this site, if shown, are provided by third parties. We do not control their content and do not endorse the products they promote.")]},
+  "ar": {"title": "إخلاء المسؤولية | وسيلة", "desc": "أدوات وسيلة تقدّم معلومات وتقديرات وليست استشارة مهنية.", "h1": "إخلاء المسؤولية",
+         "body": [("p", "الأدوات والمقالات في وسيلة للمعلومات العامة والتقديرات، وليست استشارة دينية أو قانونية أو مالية أو ضريبية أو طبية."),
+                  ("h2", "التقديرات قد تخطئ"),
+                  ("p", "تعتمد حاسبات مثل الزكاة ونهاية الخدمة وصافي الراتب والقروض ومؤشر كتلة الجسم على قواعد مبسطة. والنتائج الفعلية تتوقف على عقدك والقانون المحلي وبنكك وظروفك، والقواعد تتغير مع الوقت. راجع النتائج المهمة بنفسك واسأل مختصًا قبل أن تقرر."),
+                  ("h2", "الاستخدام على مسؤوليتك"),
+                  ("p", "نحرص على دقة الأدوات لكن لا نضمن خلوها من الأخطاء. وأنت مسؤول عن طريقة استخدامك للنتائج."),
+                  ("h2", "محتوى الأطراف الثالثة"),
+                  ("p", "الإعلانات في هذا الموقع، إن ظهرت، تقدمها أطراف ثالثة. ولا نتحكم في محتواها ولا نؤيد المنتجات التي تروّج لها.")]},
+}
+
+HOME["en"]["text"] = [
+  ("Free tools, nothing to install", "Wasila gathers everyday calculators, converters and file tools in one place. They run in your browser, so your text, numbers and files stay on your device, and there is no sign-up."),
+  ("Built for English and Arabic readers", "Every tool has an English page and an Arabic page. Alongside general tools such as a scientific calculator, QR codes and an image compressor, there are tools made for the region: a Hijri date converter, a zakat calculator, an end of service calculator, an Egypt net salary calculator and a number to words converter in Arabic and English.")]
+HOME["ar"]["text"] = [
+  ("أدوات مجانية بلا تثبيت", "تجمع وسيلة حاسبات ومحوّلات وأدوات ملفات يومية في مكان واحد. تعمل داخل متصفحك، فتبقى نصوصك وأرقامك وملفاتك على جهازك، ولا يلزم تسجيل."),
+  ("مصممة لقراء العربية والإنجليزية", "لكل أداة صفحة بالعربية وأخرى بالإنجليزية. وإلى جانب الأدوات العامة مثل الآلة الحاسبة العلمية ورموز QR وضاغط الصور، توجد أدوات للمنطقة: محوّل التاريخ الهجري وحاسبة الزكاة ونهاية الخدمة وصافي الراتب في مصر وتحويل الأرقام إلى كلمات بالعربية والإنجليزية.")]
